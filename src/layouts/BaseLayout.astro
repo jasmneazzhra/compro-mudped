@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'html'> { title?: string }
+const { title = 'Mudapedia' } = Astro.props;
+---
+<html lang="id">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><title>{title}</title></head>
+  <body><slot /></body>
+</html>
