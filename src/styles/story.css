@@ -1,0 +1,235 @@
+/* =========================================================
+   Mudapedia Digital Indonesia: cerita scroll
+   ========================================================= */
+
+:root {
+  --cream: #f3ebdd;
+  --butter: #f2d488;
+  --sage: #a8bfa0;
+  --dusty: #6f8fa8;
+  --terracotta: #c4574a;
+  --ink: #2b2a28;
+
+  --bg: var(--cream);
+  --fg: var(--ink);
+
+  --font-serif: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --focus: 0 0 0 3px var(--cream), 0 0 0 5px var(--ink);
+
+  color-scheme: light;
+}
+
+/* Warna latar ikut suasana bab */
+html[data-mood='warm'] { --bg: var(--cream); --fg: var(--ink); }
+html[data-mood='cold'] { --bg: #dfe4e6; --fg: #1f2a33; }
+html[data-mood='burn'] { --bg: #2a1a18; --fg: #f3ebdd; }
+html[data-mood='bright'] { --bg: #fbf3d9; --fg: var(--ink); }
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+html.is-gated { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  transition: background-color 1.2s var(--ease-soft), color 1.2s var(--ease-soft);
+}
+
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.15; margin: 0; }
+
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 6px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed; left: 1rem; top: 1rem; z-index: 100;
+  padding: 0.6rem 1rem; border-radius: 999px;
+  background: var(--ink); color: var(--cream); text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* ---------- Tombol ---------- */
+.btn {
+  font: 700 1rem/1 var(--font-sans);
+  padding: 0.95rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-soft), background-color 0.2s, opacity 0.3s;
+  min-height: 48px;
+}
+.btn:disabled { opacity: 0.35; cursor: progress; }
+.btn:not(:disabled):hover { transform: translateY(-1px); }
+.btn--primary { background: var(--ink); color: var(--cream); }
+.btn--ghost { background: transparent; color: var(--ink); }
+
+/* ---------- Gate ---------- */
+.gate {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(120% 80% at 30% 20%, rgba(242, 212, 136, 0.45), transparent 60%),
+    radial-gradient(90% 70% at 80% 90%, rgba(168, 191, 160, 0.4), transparent 60%),
+    var(--cream);
+  color: var(--ink);
+}
+.gate[hidden] { display: none; }
+.gate__inner { max-width: 32rem; text-align: center; }
+.gate__brand {
+  margin: 0 0 1rem;
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #6b5e4a;
+}
+.gate__title { font-size: clamp(2rem, 6vw, 3.2rem); font-style: italic; font-weight: 400; }
+.gate__desc { margin: 1rem auto 2rem; max-width: 26rem; color: #4a463f; }
+.gate__progress {
+  height: 3px; width: min(16rem, 70%); margin: 0 auto;
+  background: rgba(43, 42, 40, 0.12); border-radius: 3px; overflow: hidden;
+}
+.gate__progress span {
+  display: block; height: 100%; background: var(--terracotta);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease-soft);
+}
+.gate__status { margin: 0.75rem 0 1.5rem; font-size: 0.9rem; color: #5d574d; min-height: 1.4em; }
+.gate__choices { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- Kontrol mengambang ---------- */
+.chapter-nav {
+  position: fixed; right: 1rem; top: 50%; z-index: 20;
+  transform: translateY(-50%);
+}
+.chapter-nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.chapter-nav a {
+  display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem;
+  min-width: 44px; min-height: 44px; padding: 0 0.25rem;
+  color: var(--fg); text-decoration: none; font-size: 0.8rem; font-weight: 700;
+}
+.chapter-nav a::after {
+  content: ''; width: 10px; height: 10px; border-radius: 50%;
+  border: 1.5px solid currentColor; transition: background-color 0.3s, transform 0.3s;
+}
+.chapter-nav a.is-current::after { background: currentColor; transform: scale(1.2); }
+.chapter-nav__label { opacity: 0; transform: translateX(4px); transition: opacity 0.25s, transform 0.25s; }
+.chapter-nav a:hover .chapter-nav__label,
+.chapter-nav a:focus-visible .chapter-nav__label,
+.chapter-nav a.is-current .chapter-nav__label { opacity: 0.85; transform: none; }
+
+.sound-toggle {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 20;
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(243, 235, 221, 0.85); color: var(--ink);
+  border: 1.5px solid rgba(43, 42, 40, 0.35);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.sound-toggle[data-state='off'] .wave { opacity: 0.2; }
+
+/* ---------- Panel ---------- */
+main:focus { outline: none; }
+
+.panel { position: relative; height: var(--h, 200vh); }
+.panel__stage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+}
+.panel__canvas {
+  display: block; width: 100%; height: 100%;
+  background: var(--cream);
+  transition: filter 0.8s var(--ease-soft);
+}
+
+/* Grading per bab (sementara; Tugas 2 memindahkannya ke config panel) */
+[data-chapter='error'] .panel__canvas { filter: sepia(0.35) hue-rotate(165deg) saturate(0.6) brightness(0.95) contrast(1.05); }
+[data-chapter='burnout'] .panel__canvas { filter: sepia(0.5) saturate(1.6) hue-rotate(-18deg) brightness(0.55) contrast(1.15); }
+
+/* Teks narasi menyatu dengan gambar */
+.panel__text {
+  position: absolute; margin: 0;
+  max-width: min(22ch, 80vw);
+  padding: 0.6em 0.8em;
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-size: clamp(1.6rem, 4.6vw, 3.4rem);
+  line-height: 1.12;
+  color: var(--ink);
+  /* Kertas tipis di belakang teks: menjaga kontras di atas gambar apa pun */
+  background: radial-gradient(closest-side, rgba(243, 235, 221, 0.92), rgba(243, 235, 221, 0.78) 70%, rgba(243, 235, 221, 0));
+  text-shadow: 0 0 18px rgba(243, 235, 221, 0.9);
+}
+.panel__line { display: block; }
+.panel__text--top-left { top: 10vh; left: 6vw; }
+.panel__text--top-right { top: 10vh; right: 8vw; text-align: right; }
+.panel__text--bottom-left { bottom: 12vh; left: 6vw; }
+.panel__text--bottom-right { bottom: 12vh; right: 8vw; text-align: right; }
+.panel__text--center { top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+
+[data-chapter='burnout'] .panel__text {
+  color: var(--cream);
+  background: radial-gradient(closest-side, rgba(30, 16, 14, 0.85), rgba(30, 16, 14, 0.6) 70%, rgba(30, 16, 14, 0));
+  text-shadow: 0 0 18px rgba(30, 16, 14, 0.9);
+}
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.25em);
+  filter: blur(3px);
+  transition: opacity 0.6s var(--ease-soft), transform 0.6s var(--ease-soft), filter 0.6s var(--ease-soft);
+  white-space: pre;
+}
+.word.is-on { opacity: 1; transform: none; filter: none; }
+
+/* ---------- Bab 4 (kerangka) ---------- */
+.chapter--bright { background: #fbf3d9; color: var(--ink); }
+.chapter--bright:focus { outline: none; }
+.finale {
+  max-width: 64rem; margin: 0 auto;
+  padding: clamp(5rem, 14vh, 9rem) 1.5rem clamp(4rem, 10vh, 7rem);
+}
+.finale__kicker {
+  margin: 0 0 1rem;
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #7a6a3d;
+}
+.finale__title { font-size: clamp(2.2rem, 6vw, 4.2rem); font-style: italic; font-weight: 400; max-width: 18ch; }
+.services {
+  list-style: none; padding: 0; margin: 3rem 0 0;
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.services li {
+  padding: 1.5rem; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(43, 42, 40, 0.1);
+}
+.services h3 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.services p { margin: 0; color: #4a463f; }
+
+@media (max-width: 640px) {
+  .chapter-nav { right: 0.25rem; }
+  .chapter-nav__label { display: none; }
+  .panel__text--top-right, .panel__text--bottom-right { right: 5vw; }
+  .panel__text--top-left, .panel__text--bottom-left { left: 5vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word { transition: none; filter: none; transform: none; }
+  body { transition: none; }
+}

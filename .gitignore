@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# video sumber (besar); frame hasil ekstraksi ada di public/assets/frames
+source-media/

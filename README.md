@@ -1,3 +1,32 @@
+# Mudapedia Digital Indonesia: landing scrollytelling
+
+Landing page cerita scroll (4 bab: Ide → Error → Burnout → Mudapedia), dibangun di Astro yang sudah ada di repo ini.
+Halaman `/` dirender statis (`prerender = true`); mesin scroll ditulis dalam TypeScript vanilla.
+
+## Struktur
+
+```text
+public/assets/frames/<id-klip>/   frame WebP hasil ekstraksi + manifest.json
+scripts/extract-frames.mjs        ekstraksi frame dari video (ffmpeg-static)
+source-media/                     video sumber (di-.gitignore)
+src/story/clips.json              registry klip (ditulis otomatis oleh skrip ekstraksi)
+src/story/panels.ts               definisi bab & panel cerita
+src/scripts/story/                mesin scroll: frames.ts (preload progresif), panel-view.ts (canvas), audio.ts, main.ts
+src/styles/story.css              gaya halaman cerita
+src/pages/index.astro             markup halaman
+```
+
+## Menambah klip baru
+
+```sh
+npm run frames -- <id-klip> source-media/<video>.mp4            # default: 8 fps, lebar 1280, WebP q50, budget 4 MB
+npm run frames -- <id-klip> source-media/<video>.mp4 --fps 10 --quality 45
+```
+
+Lalu tambahkan panel yang memakai `clip: '<id-klip>'` di `src/story/panels.ts`.
+
+---
+
 # Astro Starter Kit: Minimal
 
 ```sh
