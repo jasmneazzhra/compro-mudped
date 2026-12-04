@@ -10,8 +10,9 @@ public/assets/frames/<id-klip>/   frame WebP hasil ekstraksi + manifest.json
 scripts/extract-frames.mjs        ekstraksi frame dari video (ffmpeg-static)
 source-media/                     video sumber (di-.gitignore)
 src/story/clips.json              registry klip (ditulis otomatis oleh skrip ekstraksi)
-src/story/panels.ts               definisi bab & panel cerita
-src/scripts/story/                mesin scroll: frames.ts (preload progresif), panel-view.ts (canvas), audio.ts, main.ts
+src/story/story.ts                NASKAH: bab, warna halaman, blok (title/prose/panel/row/spread)
+src/components/story/             komponen Astro per blok (Panel, InkFrame, Words, Block)
+src/scripts/story/                mesin scroll: frames.ts (preload), shot-view.ts (canvas), effects.ts, audio.ts, main.ts
 src/styles/story.css              gaya halaman cerita
 src/pages/index.astro             markup halaman
 ```
@@ -23,7 +24,15 @@ npm run frames -- <id-klip> source-media/<video>.mp4            # default: 8 fps
 npm run frames -- <id-klip> source-media/<video>.mp4 --fps 10 --quality 45
 ```
 
-Lalu tambahkan panel yang memakai `clip: '<id-klip>'` di `src/story/panels.ts`.
+Lalu tambahkan blok di `src/story/story.ts`, contoh:
+
+```ts
+{ type: 'panel', id: 'ide-baru', clip: '<id-klip>', frames: [1, 40], aspect: '16/9', width: 'large',
+  align: 'right', rotate: -1, caption: { text: 'Teks narasi', corner: 'top-left' }, alt: 'Deskripsi gambar' }
+```
+
+Jenis blok: `title`, `prose`, `panel`, `row` (beberapa panel berjajar), `spread` (layar penuh, sticky).
+Field penting: `frames`, `zoom`, `focus`/`focusPortrait`, `grade`, `shake`, `effects`, `sound`, `gapAfter`.
 
 ---
 

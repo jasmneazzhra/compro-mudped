@@ -1,4 +1,4 @@
-import { frameUrl, type Clip } from '../../story/panels';
+import { frameUrl, type Clip } from '../../story/story';
 
 type Listener = () => void;
 

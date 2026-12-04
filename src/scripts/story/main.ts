@@ -1,6 +1,6 @@
-import { chapters, clips, panels, type Mood } from '../../story/panels';
+import { allShots, clips, story, type Chapter, type SoundMood } from '../../story/story';
 import { FrameStore } from './frames';
-import { PanelView } from './panel-view';
+import { ProseView, ShotView } from './shot-view';
 import { SoundEngine } from './audio';
 
 /** Berapa frame awal yang wajib siap sebelum tombol gate aktif. */
@@ -11,60 +11,64 @@ const GATE_TIMEOUT_MS = 8000;
 function boot(): void {
   const root = document.documentElement;
   const sound = new SoundEngine();
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reducedMotion = motionQuery.matches;
 
-  // ---- Frame stores per klip ----
+  // ---- Frame store per klip ----
+  const shots = allShots();
   const stores = new Map<string, FrameStore>();
-  for (const p of panels) {
-    if (!stores.has(p.clip)) {
-      const clip = clips[p.clip];
-      if (!clip) throw new Error(`Klip "${p.clip}" belum terdaftar di src/story/clips.json`);
-      stores.set(p.clip, new FrameStore(clip));
-    }
+  for (const s of shots) {
+    if (stores.has(s.clip)) continue;
+    const clip = clips[s.clip];
+    if (!clip) throw new Error(`Klip "${s.clip}" belum terdaftar di src/story/clips.json`);
+    stores.set(s.clip, new FrameStore(clip));
   }
 
-  // ---- Panel views ----
-  const views: PanelView[] = [];
-  for (const p of panels) {
-    const el = document.querySelector<HTMLElement>(`[data-panel="${p.id}"]`);
-    const store = stores.get(p.clip);
-    if (el && store) views.push(new PanelView(el, p, store));
+  // ---- View ----
+  const views: ShotView[] = [];
+  for (const s of shots) {
+    const el = document.querySelector<HTMLElement>(`[data-shot="${s.id}"]`);
+    const store = stores.get(s.clip);
+    if (el && store) views.push(new ShotView(el, s, store));
   }
+  const proses = Array.from(document.querySelectorAll<HTMLElement>('[data-prose]')).map((el) => {
+    const hostEl = el.closest<HTMLElement>('.spread');
+    return new ProseView(el, views.find((v) => v.el === hostEl) ?? null);
+  });
 
   // ---- Loop render: hanya jalan saat ada perubahan ----
-  let dirty = false;
+  let scheduled = false;
   const requestRender = () => {
-    if (!dirty) {
-      dirty = true;
-      requestAnimationFrame(frame);
-    }
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
   };
-  const frame = () => {
-    dirty = false;
+  function frame() {
+    scheduled = false;
     const y = window.scrollY;
     const vh = window.innerHeight;
     for (const v of views) {
+      v.reducedMotion = reducedMotion;
       v.update(y, vh);
       v.render();
     }
-    updateChapter(y + vh * 0.5);
-  };
+    for (const p of proses) p.update(y, vh, reducedMotion);
+    updateChapterAndMood(y, vh);
+  }
 
   const measure = () => {
     views.forEach((v) => v.measure());
+    proses.forEach((p) => p.measure());
     measureChapters();
     requestRender();
   };
 
-  // Aktifkan panel yang dekat layar saja (memori & kerja GPU).
   const io = new IntersectionObserver(
     (entries) => {
-      for (const e of entries) {
-        const v = views.find((x) => x.el === e.target);
-        v?.setActive(e.isIntersecting);
-      }
+      for (const e of entries) views.find((x) => x.el === e.target)?.setActive(e.isIntersecting);
       requestRender();
     },
-    { rootMargin: '50% 0px 50% 0px' },
+    { rootMargin: '60% 0px 60% 0px' },
   );
   views.forEach((v) => io.observe(v.el));
 
@@ -72,35 +76,50 @@ function boot(): void {
   window.addEventListener('scroll', requestRender, { passive: true });
   window.addEventListener('resize', measure);
   new ResizeObserver(measure).observe(document.body);
+  motionQuery.addEventListener('change', (e) => {
+    reducedMotion = e.matches;
+    requestRender();
+  });
 
-  // ---- Navigasi bab ----
-  const chapterEls = chapters
+  // ---- Bab, warna halaman, mood suara ----
+  const chapterEls = story
     .map((c) => ({ chapter: c, el: document.getElementById(`bab-${c.id}`) }))
-    .filter((x): x is { chapter: (typeof chapters)[number]; el: HTMLElement } => x.el !== null);
+    .filter((x): x is { chapter: Chapter; el: HTMLElement } => x.el !== null);
   let chapterTops: number[] = [];
-  let currentMood: Mood | null = null;
+  let currentChapter: Chapter | null = null;
+  let currentSound: SoundMood | null = null;
   const dots = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-chapter-link]'));
 
   function measureChapters() {
     chapterTops = chapterEls.map((c) => c.el.getBoundingClientRect().top + window.scrollY);
   }
 
-  function updateChapter(probeY: number) {
+  function updateChapterAndMood(y: number, vh: number) {
+    const probe = y + vh * 0.5;
     let idx = 0;
     chapterTops.forEach((t, i) => {
-      if (probeY >= t) idx = i;
+      if (probe >= t) idx = i;
     });
     const c = chapterEls[idx]?.chapter;
-    if (!c || c.mood === currentMood) return;
-    currentMood = c.mood;
-    root.dataset.mood = c.mood;
-    sound.setMood(c.mood);
-    dots.forEach((d) => {
-      const on = d.dataset.chapterLink === c.id;
-      d.classList.toggle('is-current', on);
-      if (on) d.setAttribute('aria-current', 'step');
-      else d.removeAttribute('aria-current');
-    });
+    if (c && c !== currentChapter) {
+      currentChapter = c;
+      root.dataset.chapter = c.id;
+      root.style.setProperty('--page-bg', c.page.bg);
+      root.style.setProperty('--page-fg', c.page.fg);
+      dots.forEach((d) => {
+        const on = d.dataset.chapterLink === c.id;
+        d.classList.toggle('is-current', on);
+        if (on) d.setAttribute('aria-current', 'step');
+        else d.removeAttribute('aria-current');
+      });
+    }
+    // Mood suara: shot yang sedang di tengah layar menang, kalau tidak ada pakai mood bab.
+    const centerShot = views.find((v) => v.active && v.top <= probe && v.top + v.height >= probe);
+    const mood = centerShot?.shot.sound ?? c?.sound ?? 'warm';
+    if (mood !== currentSound) {
+      currentSound = mood;
+      sound.setMood(mood);
+    }
   }
 
   // ---- Tombol suara ----
@@ -126,7 +145,7 @@ function boot(): void {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
 
-  const firstStore = stores.get(panels[0]!.clip)!;
+  const firstStore = stores.get(shots[0]!.clip)!;
   const restOrder = new Map<FrameStore, number[]>();
   stores.forEach((s) => restOrder.set(s, s.order()));
   const critical = restOrder.get(firstStore)!.splice(0, CRITICAL_FRAMES);
@@ -143,21 +162,16 @@ function boot(): void {
 
   firstStore
     .loadAll(critical, 4, (done) => {
-      const pct = Math.round((done / critical.length) * 100);
       if (bar) bar.style.transform = `scaleX(${done / critical.length})`;
-      gate?.querySelector('[role="progressbar"]')?.setAttribute('aria-valuenow', String(pct));
+      gate?.querySelector('[role="progressbar"]')?.setAttribute('aria-valuenow', String(Math.round((done / critical.length) * 100)));
     })
     .then(() => {
       readyGate();
-      // Sisanya dimuat di belakang layar, klip pertama dulu.
       const queue = [firstStore, ...Array.from(stores.values()).filter((s) => s !== firstStore)];
       return queue.reduce<Promise<void>>((acc, s) => acc.then(() => s.loadAll(restOrder.get(s) ?? [], 3)), Promise.resolve());
     })
     .catch(readyGate);
   window.setTimeout(readyGate, GATE_TIMEOUT_MS);
-
-  const saved = SoundEngine.savedPreference();
-  if (saved === false) gateButtons.find((b) => b.dataset.gateChoice === 'mute')?.classList.add('is-preferred');
 
   gateButtons.forEach((btn) =>
     btn.addEventListener('click', async () => {

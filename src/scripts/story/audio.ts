@@ -1,4 +1,4 @@
-import type { Mood } from '../../story/panels';
+import type { SoundMood as Mood } from '../../story/story';
 
 const PREF_KEY = 'mudapedia:sound';
 
@@ -52,7 +52,7 @@ export class SoundEngine {
 
   setMood(mood: Mood): void {
     if (!this.ctx || !this.filter) return;
-    const freq: Record<Mood, number> = { warm: 900, cold: 520, burn: 380, bright: 1400 };
+    const freq: Record<Mood, number> = { warm: 900, cold: 520, burn: 380, bright: 1400, silence: 200 };
     this.filter.frequency.setTargetAtTime(freq[mood], this.ctx.currentTime, 1.2);
   }
 
