@@ -1,4 +1,4 @@
-import type { PanelBlock, SpreadBlock } from '../../story/story';
+import { gradeTint, type PanelBlock, type SpreadBlock } from '../../story/story';
 import type { FrameStore } from './frames';
 import { createEffect, type EffectInstance } from './effects';
 
@@ -30,6 +30,7 @@ export class ShotView {
   private readonly effects: EffectInstance[];
   private readonly store: FrameStore;
   private readonly seed: number;
+  private readonly tint: string | null;
 
   top = 0;
   height = 0;
@@ -54,6 +55,7 @@ export class ShotView {
     const fxLayer = el.querySelector<HTMLElement>('[data-fx-layer]');
     this.effects = fxLayer ? (shot.effects ?? []).map((fx) => createEffect(fx, fxLayer)) : [];
     this.seed = [...shot.id].reduce((a, c) => a + c.charCodeAt(0), 0);
+    this.tint = gradeTint(shot.grade);
   }
 
   measure(): void {
@@ -158,6 +160,13 @@ export class ShotView {
     dy = Math.min(0, Math.max(ch - dh, dy));
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, dx, dy, dw, dh);
+    if (this.tint) {
+      // Duotone: kertas mengambil warna tint, garis gelap tetap gelap.
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = this.tint;
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.globalCompositeOperation = 'source-over';
+    }
   }
 }
 

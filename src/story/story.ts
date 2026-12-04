@@ -317,15 +317,26 @@ export function allShots(): (PanelBlock | SpreadBlock)[] {
   return out;
 }
 
-export const GRADES: Record<string, string> = {
-  none: 'none',
-  warm: 'sepia(0.08) saturate(1.05)',
-  cold: 'sepia(0.35) hue-rotate(165deg) saturate(0.6) brightness(0.96) contrast(1.05)',
-  colder: 'sepia(0.45) hue-rotate(170deg) saturate(0.45) brightness(0.88) contrast(1.12)',
-  burn: 'sepia(0.5) saturate(1.7) hue-rotate(-18deg) brightness(0.5) contrast(1.2)',
+/**
+ * Grading siap pakai.
+ *  - filter: CSS filter di atas canvas (murah, cocok untuk geser suhu warna)
+ *  - tint  : warna yang di-multiply langsung di canvas. Untuk frame sketsa (hampir monokrom)
+ *            ini memberi duotone yang bersih: kertas berwarna, garis pensil tetap gelap.
+ */
+export const GRADES: Record<string, { filter: string; tint?: string }> = {
+  none: { filter: 'none' },
+  warm: { filter: 'none', tint: '#F6E7CC' },
+  cold: { filter: 'contrast(1.05)', tint: '#B6C9DF' },
+  colder: { filter: 'contrast(1.12) brightness(0.94)', tint: '#9FB5D0' },
+  burn: { filter: 'contrast(1.15) brightness(0.85)', tint: '#6B302A' },
 };
 
 export function gradeFilter(g: Grade | undefined): string {
   if (!g) return 'none';
-  return GRADES[g] ?? g;
+  return GRADES[g]?.filter ?? g;
+}
+
+export function gradeTint(g: Grade | undefined): string | null {
+  if (!g) return null;
+  return GRADES[g]?.tint ?? null;
 }
