@@ -20,8 +20,8 @@ src/pages/index.astro             markup halaman
 ## Menambah klip baru
 
 ```sh
-npm run frames -- <id-klip> source-media/<video>.mp4            # default: 8 fps, lebar 1280, WebP q50, budget 4 MB
-npm run frames -- <id-klip> source-media/<video>.mp4 --fps 10 --quality 45
+npm run frames -- <id-klip> source-media/<video>.mp4                       # default: sketsa pensil, 8 fps, 1280px, budget 4 MB
+npm run frames -- <id-klip> source-media/<video>.mp4 --style pencil-wash   # gaya lain: pencil-wash, ink, none
 ```
 
 Lalu tambahkan blok di `src/story/story.ts`, contoh:
@@ -30,6 +30,8 @@ Lalu tambahkan blok di `src/story/story.ts`, contoh:
 { type: 'panel', id: 'ide-baru', clip: '<id-klip>', frames: [1, 40], aspect: '16/9', width: 'large',
   align: 'right', rotate: -1, caption: { text: 'Teks narasi', corner: 'top-left' }, alt: 'Deskripsi gambar' }
 ```
+
+Daftar klip yang disarankan untuk dibuat di Google Flow ada di `docs/shotlist-flow.md`.
 
 Jenis blok: `title`, `prose`, `panel`, `row` (beberapa panel berjajar), `spread` (layar penuh, sticky).
 Field penting: `frames`, `zoom`, `focus`/`focusPortrait`, `grade`, `shake`, `effects`, `sound`, `gapAfter`.
