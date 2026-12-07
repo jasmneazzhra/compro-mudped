@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Mudapedia Digital Indonesia: Level Up di Web3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#1b1f3b}
+a{color:#ffd23f}a:hover{color:#ffffff}
+.pf{font-family:'Press Start 2P',monospace}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lv{font-family:'Press Start 2P',monospace;font-size:9px;color:#c9cdf0;text-decoration:none;padding:16px 9px;border:2px solid #3a4070;line-height:1}.lv:hover{color:#fff;border-color:#ffd23f}
+.btn,.start{font-family:'Press Start 2P',monospace;text-decoration:none;color:#fff;background:#e8335f;display:inline-block;line-height:1.3}.btn{font-size:11px;padding:16px;box-shadow:4px 4px 0 #0d1024}.start{font-size:14px;padding:18px 22px;box-shadow:6px 6px 0 #1b1f3b;animation:blink 1.2s steps(1) infinite}.btn:hover,.start:hover{color:#fff;background:#c81f4b}
+.tag{margin:0;align-self:flex-start;font-family:'Press Start 2P',monospace;font-size:11px;padding:8px 12px;box-shadow:4px 4px 0 #0d1024}
+.mon{position:relative;cursor:pointer;font:inherit;color:inherit;background:#2f2459;border:4px solid #120c26;box-shadow:6px 6px 0 #120c26;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:250px}.mon:hover{background:#3a2d6e}
+.tab{cursor:pointer;font-family:'Press Start 2P',monospace;font-size:11px;color:#1b1f3b;border:4px solid #0a0f1f;padding:14px 16px;min-height:44px}
+.mem:hover svg{animation:bob .5s steps(2) infinite}
+details.faq{background:#1a2a6c;border:4px solid #0a0f1f;box-shadow:4px 4px 0 #0a0f1f}details.faq summary{cursor:pointer;list-style:none;padding:18px 20px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.7;display:flex;gap:14px;align-items:flex-start}details.faq summary::-webkit-details-marker{display:none}details.faq[open] summary{color:#ffd23f}
+.dirt{background:repeating-conic-gradient(#8a5a2b 0 25%,#7a4c22 0 50%) 0 0/32px 32px}.dirtN{background:repeating-conic-gradient(#4a3020 0 25%,#3d2718 0 50%) 0 0/32px 32px}
+.bob{animation:bob 1.6s steps(2) infinite}.wob{animation:bob 1s steps(2) infinite}.boom{animation:boom .45s steps(4) both}.drift{animation:drift 30s linear infinite alternate}.twinkle{animation:blink 2.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.45}}@keyframes bob{50%{translate:0 -6px}}@keyframes boom{from{scale:.2;rotate:-90deg}to{scale:1;rotate:0deg}}@keyframes drift{to{translate:90px 0}}
+@keyframes px{to{translate:0 var(--d,0px)}}@keyframes fade{to{translate:0 var(--d,0px);opacity:0}}@keyframes grow{from{scale:0 1}to{scale:1 1}}@keyframes pop{from{opacity:0;translate:0 60px;scale:.7}}@keyframes slide{to{translate:calc(-100% + 100vw) 0}}@keyframes float{from{translate:0 var(--d,0px)}to{translate:0 calc(var(--d,0px) * -1)}}
+@supports (animation-timeline:scroll()){.px{animation:px linear both;animation-timeline:scroll();animation-range:0px 800px}.fade{animation-name:fade}.exp{animation:grow linear both;animation-timeline:scroll()}.pop{animation:pop linear both;animation-timeline:view();animation-range:entry 0% cover 30%}.pin-wrap{view-timeline-name:--map}.track{animation:slide linear both;animation-timeline:--map;animation-range:contain 0% contain 100%}.float{animation:float linear both;animation-timeline:view();animation-range:cover}}
+@keyframes sin{from{translate:var(--x,-200px) 0;opacity:0}}@keyframes zin{from{scale:2.4;opacity:0}}@keyframes lyr{to{translate:var(--dx,0px) 0}}@keyframes spin{50%{scale:.3 1}}@keyframes swing{50%{rotate:5deg}}@keyframes shake{25%{translate:-8px 4px}50%{translate:6px -6px}75%{translate:-4px 2px}}@keyframes up{to{translate:0 -56px;opacity:0}}@keyframes burst{0%{scale:.2;opacity:0}30%{opacity:1}100%{scale:1.5;opacity:0}}@keyframes flick{50%{opacity:.65;scale:1 .8}}
+.spin{animation:spin 1.2s steps(2) infinite}.swing{animation:swing 2.4s steps(4) infinite;transform-origin:top center}.shake{animation:shake .35s steps(4)}.up{animation:up .9s steps(6) both}.burst{animation:burst 2s steps(6) infinite}.flick{animation:flick .6s steps(2) infinite}
+@supports (animation-timeline:scroll()){.sin{animation:sin linear both;animation-timeline:view();animation-range:entry 0% cover 35%}.zin{animation:zin linear both;animation-timeline:view();animation-range:entry 10% cover 40%}.lyr{animation:lyr linear both;animation-timeline:--map;animation-range:contain 0% contain 100%}}
+@supports not (animation-timeline:scroll()){.pin-wrap{height:auto!important}.pin-sticky{position:static!important;height:auto!important;overflow-x:auto!important}.track{position:relative!important;padding-top:260px!important}}
+@media (max-width:760px){.pin-wrap{height:auto!important}.pin-sticky{position:static!important;height:auto!important}.track{position:relative!important;animation:none!important;flex-direction:column;align-items:center!important;width:auto!important;padding:300px 24px 48px!important;gap:48px!important}.rubi-raft,.bubble0{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.pin-wrap{height:auto!important}.pin-sticky{position:static!important;height:auto!important;overflow-x:auto!important}.track{position:relative!important;padding-top:260px!important}}
+</style>
+</helmet>
+<div style="min-width: 320px; background: #1b1f3b">
+
+<header style="position: sticky; top: 0; z-index: 50; background: #1b1f3b; color: #ffffff; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 24px; border-bottom: 4px solid #0d1024">
+<a href="#level-0" class="pf" style="font-size: 14px; color: #ffd23f; text-decoration: none">MUDAPEDIA</a>
+<nav aria-label="Menu utama" style="display: flex; flex-wrap: wrap; gap: 6px">
+<a class="lv" href="#level-2">LAYANAN</a>
+<a class="lv" href="#level-3">HARGA</a>
+<a class="lv" href="#level-4">GALERI</a>
+<a class="lv" href="#level-5">TIM KAMI</a>
+<a class="lv" href="#level-6">TENTANG KAMI</a>
+<a class="lv" href="#level-7">FAQ</a>
+</nav>
+<div style="flex: 1 1 140px; min-width: 140px; display: flex; align-items: center; gap: 10px">
+<span class="pf" style="font-size: 10px; color: #8ef0a5">EXP</span>
+<div style="flex: 1; height: 14px; background: #0d1024; border: 2px solid #3a4070"><div class="exp" style="height: 100%; background: #8ef0a5; transform-origin: left center"></div></div>
+</div>
+<a class="btn" href="{{wa}}" target="_blank" rel="noopener">Mulai Proyek</a>
+</header>
+
+<section id="level-0" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" style="position: relative; height: 800px; overflow: hidden; background: #8fd3ff">
+<div aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+<div style="flex: 3; background: #8fd3ff"></div><div style="flex: 1; background: #a3dcff"></div><div style="flex: 1; background: #b8e5ff"></div><div style="flex: 1; background: #cdeeff"></div><div style="flex: 1.3; background: #e2f6ff"></div>
+</div>
+<div class="px" aria-hidden="true" style="--d: 560px; position: absolute; top: 84px; right: 10%; transform: {{t1}}">
+<svg width="96" height="96" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1" fill="#ffd23f"/><rect x="1" y="1" width="6" height="1" fill="#ffd23f"/><rect x="0" y="2" width="8" height="4" fill="#ffd23f"/><rect x="1" y="6" width="6" height="1" fill="#ffd23f"/><rect x="2" y="7" width="4" height="1" fill="#ffd23f"/><rect x="2" y="2" width="2" height="1" fill="#fff3b0"/></svg>
+</div>
+<div class="px" aria-hidden="true" style="--d: 440px; position: absolute; inset: 0; transform: {{t2}}">
+<svg class="drift" width="132" height="48" viewBox="0 0 11 4" shape-rendering="crispEdges" style="position: absolute; top: 70px; left: 6%"><rect x="3" y="0" width="4" height="1" fill="#ffffff"/><rect x="1" y="1" width="8" height="1" fill="#ffffff"/><rect x="0" y="2" width="11" height="1" fill="#ffffff"/><rect x="1" y="3" width="9" height="1" fill="#e3f2ff"/></svg>
+<svg class="drift" width="198" height="72" viewBox="0 0 11 4" shape-rendering="crispEdges" style="position: absolute; top: 220px; left: 70%"><rect x="3" y="0" width="4" height="1" fill="#ffffff"/><rect x="1" y="1" width="8" height="1" fill="#ffffff"/><rect x="0" y="2" width="11" height="1" fill="#ffffff"/><rect x="1" y="3" width="9" height="1" fill="#e3f2ff"/></svg>
+<svg class="drift" width="88" height="32" viewBox="0 0 11 4" shape-rendering="crispEdges" style="position: absolute; top: 330px; left: 14%"><rect x="3" y="0" width="4" height="1" fill="#ffffff"/><rect x="1" y="1" width="8" height="1" fill="#ffffff"/><rect x="0" y="2" width="11" height="1" fill="#ffffff"/><rect x="1" y="3" width="9" height="1" fill="#e3f2ff"/></svg>
+</div>
+<div class="px" aria-hidden="true" style="--d: 320px; position: absolute; left: -60px; right: -60px; bottom: 150px; height: 200px; transform: {{t3}}">
+<svg width="100%" height="200" viewBox="0 0 320 80" preserveAspectRatio="none" shape-rendering="crispEdges"><polygon fill="#9aa4e6" points="0,80 0,52 8,52 8,48 16,48 16,44 24,44 24,40 32,40 32,36 40,36 40,32 48,32 48,36 56,36 56,40 64,40 64,44 72,44 72,40 80,40 80,36 88,36 88,32 96,32 96,28 104,28 104,24 112,24 112,20 120,20 120,24 128,24 128,28 136,28 136,32 144,32 144,36 152,36 152,40 160,40 160,44 168,44 168,40 176,40 176,36 184,36 184,32 192,32 192,28 200,28 200,32 208,32 208,36 216,36 216,40 224,40 224,36 232,36 232,32 240,32 240,28 248,28 248,24 256,24 256,20 264,20 264,24 272,24 272,28 280,28 280,32 288,32 288,36 296,36 296,40 304,40 304,44 312,44 312,48 320,48 320,80"/></svg>
+</div>
+<div class="px" aria-hidden="true" style="--d: 170px; position: absolute; left: -60px; right: -60px; bottom: 96px; height: 170px; transform: {{t4}}">
+<svg width="100%" height="170" viewBox="0 0 320 60" preserveAspectRatio="none" shape-rendering="crispEdges"><polygon fill="#4fb96a" points="0,60 0,36 16,36 16,32 32,32 32,28 56,28 56,32 72,32 72,36 88,36 88,32 104,32 104,28 120,28 120,24 144,24 144,28 160,28 160,32 176,32 176,36 192,36 192,32 208,32 208,28 232,28 232,24 248,24 248,28 264,28 264,32 280,32 280,36 296,36 296,32 320,32 320,60"/></svg>
+</div>
+<div class="px fade" style="--d: 240px; position: absolute; left: 0; right: 0; top: 64px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 24px; text-align: center; transform: {{t0}}">
+<p class="tag" style="align-self: center; background: #ffd23f; color: #1b1f3b; box-shadow: 4px 4px 0 #1b1f3b">LEVEL 0 · PRESS START</p>
+<h1 class="pf" style="margin: 0; max-width: 980px; font-size: clamp(22px, 3.6vw, 46px); line-height: 1.35; color: #1b1f3b; text-shadow: 4px 4px 0 #ffffff">Kecepatan dalam Industri Web3, Blockchain, dan Kripto.</h1>
+<p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: #1b1f3b">Kami adalah perusahaan rintisan yang berada di jantung Web3, blockchain, dan kripto, tempat teknologi dan kreativitas berpadu. Tim kami membangun solusi inovatif yang membantu bisnis berkembang di dunia desentralisasi.</p>
+<a class="start" href="#level-1">▶ PRESS START</a>
+</div>
+<div aria-hidden="true" style="position: absolute; left: -60px; right: -60px; bottom: 0; height: 112px; z-index: 1; transform: {{t5}}">
+<div style="height: 14px; background: #6fd65a; border-top: 6px solid #4caf50"></div>
+<div class="dirt" style="height: 92px"></div>
+</div>
+<div style="position: absolute; left: 8%; bottom: 106px; z-index: 3; display: flex; align-items: flex-end; gap: 12px; transform: {{t5}}">
+<div class="bob"><dc-import name="Rubi" size="{{rubiBig}}" hint-size="140px,149px"></dc-import></div>
+<p class="pf bubble0" style="margin: 0 0 120px; background: #ffffff; color: #1b1f3b; border: 4px solid #1b1f3b; padding: 10px 12px; font-size: 10px; line-height: 1.6">Halo! Aku Rubi.</p>
+</div>
+<div aria-hidden="true" style="position: absolute; right: 8%; bottom: 112px; z-index: 3; display: flex; flex-direction: column; align-items: center; transform: {{t5}}">
+<div class="pf" style="background: #c98a4b; border: 4px solid #5c3a1a; color: #2a1a0a; font-size: 10px; padding: 10px 12px">SCROLL ↓</div>
+<div style="width: 8px; height: 36px; background: #5c3a1a"></div>
+</div>
+</section>
+
+<section id="level-1" class="{{shakeCls}}" style="position: relative; background: #241a45; color: #f4f1ff; padding: 96px 24px 136px; overflow: hidden">
+<div class="float" aria-hidden="true" style="--d: 140px; position: absolute; inset: -140px 0">
+<div style="position: absolute; top: 0; bottom: 0; left: 3%; width: 72px; background: #2c2156; border-left: 6px solid #1d1540; border-right: 6px solid #1d1540"></div>
+<div style="position: absolute; top: 0; bottom: 0; left: 52%; width: 72px; background: #2c2156; border-left: 6px solid #1d1540; border-right: 6px solid #1d1540"></div>
+<div style="position: absolute; top: 0; bottom: 0; right: 3%; width: 72px; background: #2c2156; border-left: 6px solid #1d1540; border-right: 6px solid #1d1540"></div>
+</div>
+<div class="float" aria-hidden="true" style="--d: -70px; position: absolute; inset: 0">
+<div style="position: absolute; top: 150px; left: 36%; display: flex; flex-direction: column; align-items: center"><div class="flick" style="width: 16px; height: 20px; background: #ffb000; box-shadow: 0 0 0 4px #ff6a00"></div><div style="width: 8px; height: 30px; background: #5c3a1a"></div></div>
+<div style="position: absolute; top: 110px; left: 78%; display: flex; flex-direction: column; align-items: center"><div class="flick" style="width: 16px; height: 20px; background: #ffb000; box-shadow: 0 0 0 4px #ff6a00; animation-delay: .3s"></div><div style="width: 8px; height: 30px; background: #5c3a1a"></div></div>
+</div>
+<div style="position: relative; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
+<p class="tag" style="background: #ff8a3d; color: #1b1f3b">LEVEL 1</p>
+<h2 class="pf" style="margin: 0; font-size: clamp(22px, 3.2vw, 36px); line-height: 1.4">Musuh di dunia kripto</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #d4cdf3">Mau masuk dunia Web3, tapi banyak monster menghadang? Klik monsternya untuk menyerang.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end">
+<div style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<p class="pf" style="margin: 0; background: #ffffff; color: #1b1f3b; border: 4px solid #120c26; padding: 10px 12px; font-size: 10px; line-height: 1.6">Ayo serang!</p>
+<div class="bob"><dc-import name="Rubi" size="{{rubiMid}}" hint-size="112px,119px"></dc-import></div>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
+<sc-for list="{{monsters}}" as="m" hint-placeholder-count="4">
+<button class="mon pop" onClick="{{m.hit}}" aria-label="{{m.aria}}" aria-pressed="{{m.defeated}}">
+<sc-if value="{{m.alive}}" hint-placeholder-val="{{true}}">
+<svg class="wob" width="120" height="96" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="4" height="1" fill="#120c26"/><rect x="2" y="1" width="1" height="1" fill="#120c26"/><rect x="3" y="1" width="4" height="1" fill="{{m.color}}"/><rect x="7" y="1" width="1" height="1" fill="#120c26"/><rect x="1" y="2" width="1" height="2" fill="#120c26"/><rect x="2" y="2" width="6" height="2" fill="{{m.color}}"/><rect x="8" y="2" width="1" height="2" fill="#120c26"/><rect x="0" y="4" width="1" height="3" fill="#120c26"/><rect x="1" y="4" width="8" height="3" fill="{{m.color}}"/><rect x="9" y="4" width="1" height="3" fill="#120c26"/><rect x="0" y="7" width="10" height="1" fill="#120c26"/><rect x="3" y="2" width="1" height="1" fill="#120c26"/><rect x="6" y="2" width="1" height="1" fill="#120c26"/><rect x="3" y="3" width="1" height="2" fill="#ffffff"/><rect x="6" y="3" width="1" height="2" fill="#ffffff"/><rect x="3" y="4" width="1" height="1" fill="#120c26"/><rect x="6" y="4" width="1" height="1" fill="#120c26"/><rect x="4" y="5" width="2" height="1" fill="#120c26"/></svg>
+</sc-if>
+<sc-if value="{{m.defeated}}" hint-placeholder-val="{{false}}">
+<svg class="boom" width="96" height="96" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="4" height="1" fill="#a86f00"/><rect x="1" y="1" width="6" height="6" fill="#a86f00"/><rect x="0" y="2" width="8" height="4" fill="#a86f00"/><rect x="2" y="7" width="4" height="1" fill="#a86f00"/><rect x="2" y="1" width="4" height="6" fill="#ffd23f"/><rect x="1" y="2" width="6" height="4" fill="#ffd23f"/><rect x="3" y="2" width="2" height="4" fill="#e0a800"/><rect x="2" y="2" width="1" height="1" fill="#fff3b0"/></svg>
+<span class="pf up" aria-hidden="true" style="position: absolute; top: 18px; right: 14px; font-size: 11px; color: #ffd23f">+100 EXP</span>
+</sc-if>
+<span class="pf" style="font-size: 12px; line-height: 1.5; text-align: center">{{m.name}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: {{m.statusColor}}; text-align: center">{{m.status}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<p class="pf" style="margin: 0; font-size: 12px; color: #8ef0a5">{{count}} / 4 monster dikalahkan</p>
+<sc-if value="{{allDone}}" hint-placeholder-val="{{false}}">
+<a class="btn" href="#level-2" style="background: #22b8a7; color: #0d1024">Semua beres! Lanjut ke Level 2 ↓</a>
+</sc-if>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: #3a2d6e; border-top: 6px solid #120c26"></div>
+</section>
+
+<section id="level-2" class="pin-wrap" style="position: relative; height: 2900px; background: #1f6fbf">
+<div class="pin-sticky" style="position: sticky; top: 72px; height: 680px; overflow: hidden; background: #1f6fbf">
+<div aria-hidden="true" style="position: absolute; inset: 0">
+<div style="position: absolute; top: 250px; left: 14%; width: 48px; height: 6px; background: #4a90d9"></div>
+<div style="position: absolute; top: 280px; left: 58%; width: 72px; height: 6px; background: #4a90d9"></div>
+<div style="position: absolute; top: 330px; left: 32%; width: 40px; height: 6px; background: #4a90d9"></div>
+<div style="position: absolute; top: 230px; left: 82%; width: 56px; height: 6px; background: #4a90d9"></div>
+</div>
+<div style="position: absolute; top: 28px; left: 24px; right: 24px; z-index: 2; display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p class="tag" style="background: #ffd23f; color: #1b1f3b">LEVEL 2</p>
+<h2 class="pf" style="margin: 0; font-size: clamp(22px, 3.2vw, 36px); line-height: 1.4; color: #ffffff">Layanan: buat token baru</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #eaf3ff">Scroll untuk berlayar dari pulau ke pulau. Semua ini sudah termasuk dalam paket kami.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span class="pf" style="font-size: 9px; color: #eaf3ff">JARINGAN:</span>
+<sc-for list="{{networks}}" as="nw" hint-placeholder-count="5">
+<span class="pf" style="font-size: 9px; color: #1b1f3b; background: #ffffff; border: 3px solid #0d1024; padding: 6px 8px">{{nw.l}}</span>
+</sc-for>
+</div>
+</div>
+<div class="track" style="position: absolute; left: 0; bottom: 36px; display: flex; align-items: flex-end; gap: 64px; padding: 0 10vw 0 30vw; width: max-content">
+<sc-for list="{{islands}}" as="isl" hint-placeholder-count="5">
+<article style="width: 330px; max-width: 86vw; display: flex; flex-direction: column; align-items: center">
+<svg width="240" height="120" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="5" height="1" fill="#2e7d32"/><rect x="7" y="1" width="2" height="1" fill="#2e7d32"/><rect x="11" y="1" width="2" height="1" fill="#2e7d32"/><rect x="10" y="1" width="1" height="4" fill="#8d5a2b"/><rect x="16" y="0" width="1" height="5" fill="#3b2a1a"/><rect x="17" y="0" width="3" height="2" fill="{{isl.flag}}"/><rect x="6" y="5" width="12" height="1" fill="#4caf50"/><rect x="4" y="6" width="16" height="1" fill="#4caf50"/><rect x="2" y="7" width="20" height="1" fill="#f2d388"/><rect x="3" y="8" width="18" height="1" fill="#f2d388"/><rect x="5" y="9" width="14" height="1" fill="#d9b45f"/><rect x="8" y="10" width="8" height="1" fill="#d9b45f"/><rect x="0" y="11" width="3" height="1" fill="#8cc4f5"/><rect x="20" y="11" width="3" height="1" fill="#8cc4f5"/></svg>
+<div style="width: 100%; box-sizing: border-box; background: #fffaf0; color: #1b1f3b; border: 4px solid #0d1024; box-shadow: 6px 6px 0 #0d1024; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<p class="pf" style="margin: 0; font-size: 10px; color: {{isl.dark}}">WORLD 2-{{isl.n}}</p>
+<h3 class="pf" style="margin: 0; font-size: 14px; line-height: 1.5">{{isl.title}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3a3f5c">{{isl.desc}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{isl.items}}" as="it" hint-placeholder-count="2">
+<span style="font-size: 13px; font-weight: 600; padding: 6px 10px; border: 2px solid #0d1024; background: #ffffff">{{it.l}}</span>
+</sc-for>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+<div class="lyr" aria-hidden="true" style="--dx: -30vw; position: absolute; top: 210px; left: 46%; display: flex; gap: 220px; z-index: 1">
+<svg width="40" height="24" viewBox="0 0 5 3" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1" fill="#0d3a6e"/><rect x="1" y="1" width="1" height="1" fill="#0d3a6e"/><rect x="2" y="2" width="1" height="1" fill="#0d3a6e"/><rect x="3" y="1" width="1" height="1" fill="#0d3a6e"/><rect x="4" y="0" width="1" height="1" fill="#0d3a6e"/></svg>
+<svg width="28" height="17" viewBox="0 0 5 3" shape-rendering="crispEdges" style="margin-top: 30px"><rect x="0" y="0" width="1" height="1" fill="#0d3a6e"/><rect x="1" y="1" width="1" height="1" fill="#0d3a6e"/><rect x="2" y="2" width="1" height="1" fill="#0d3a6e"/><rect x="3" y="1" width="1" height="1" fill="#0d3a6e"/><rect x="4" y="0" width="1" height="1" fill="#0d3a6e"/></svg>
+<svg width="40" height="24" viewBox="0 0 5 3" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1" fill="#0d3a6e"/><rect x="1" y="1" width="1" height="1" fill="#0d3a6e"/><rect x="2" y="2" width="1" height="1" fill="#0d3a6e"/><rect x="3" y="1" width="1" height="1" fill="#0d3a6e"/><rect x="4" y="0" width="1" height="1" fill="#0d3a6e"/></svg>
+</div>
+<div class="lyr" aria-hidden="true" style="--dx: -150vw; position: absolute; left: 0; bottom: 0; z-index: 4; width: 320vw; height: 26px; background: repeating-linear-gradient(90deg, #175a9e 0 48px, #2a7fd0 48px 96px); border-top: 4px solid #8cc4f5"></div>
+<div class="rubi-raft" style="position: absolute; left: 4%; bottom: 60px; z-index: 3; display: flex; flex-direction: column; align-items: center">
+<div class="bob"><dc-import name="Rubi" size="{{rubiMid}}" hint-size="112px,119px"></dc-import></div>
+<div style="width: 150px; height: 18px; background: #a86b35; border: 4px solid #5c3a1a"></div>
+</div>
+</div>
+</section>
+
+<section id="level-3" style="position: relative; background: #ffb266; color: #1b1f3b; padding: 96px 24px 120px; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+<div style="flex: 2; background: #ffcf8a"></div><div style="flex: 1; background: #ffc07a"></div><div style="flex: 2; background: #ffb266"></div><div style="flex: 1; background: #ffa25a"></div>
+</div>
+<div class="float" aria-hidden="true" style="--d: 80px; position: absolute; right: 6%; bottom: 0">
+<svg width="224" height="112" viewBox="0 0 16 8" shape-rendering="crispEdges"><rect x="5" y="0" width="6" height="1" fill="#ff7a3d"/><rect x="3" y="1" width="10" height="1" fill="#ff7a3d"/><rect x="2" y="2" width="12" height="1" fill="#ff7a3d"/><rect x="1" y="3" width="14" height="2" fill="#ff7a3d"/><rect x="0" y="5" width="16" height="3" fill="#ff7a3d"/><rect x="4" y="2" width="3" height="1" fill="#ffb27a"/></svg>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0">
+<div class="float" style="--d: 180px; position: absolute; top: 14%; left: 3%"><svg class="spin" width="48" height="48" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="1" y="1" width="6" height="6" fill="#a86f00"/><rect x="0" y="2" width="8" height="4" fill="#a86f00"/><rect x="2" y="0" width="4" height="8" fill="#a86f00"/><rect x="2" y="1" width="4" height="6" fill="#ffd23f"/><rect x="1" y="2" width="6" height="4" fill="#ffd23f"/><rect x="3" y="2" width="2" height="4" fill="#e0a800"/></svg></div>
+<div class="float" style="--d: -120px; position: absolute; top: 46%; left: 1%"><svg class="spin" width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges" style="animation-delay: .4s"><rect x="1" y="1" width="6" height="6" fill="#a86f00"/><rect x="0" y="2" width="8" height="4" fill="#a86f00"/><rect x="2" y="0" width="4" height="8" fill="#a86f00"/><rect x="2" y="1" width="4" height="6" fill="#ffd23f"/><rect x="1" y="2" width="6" height="4" fill="#ffd23f"/><rect x="3" y="2" width="2" height="4" fill="#e0a800"/></svg></div>
+<div class="float" style="--d: 260px; position: absolute; top: 30%; right: 2%"><svg class="spin" width="64" height="64" viewBox="0 0 8 8" shape-rendering="crispEdges" style="animation-delay: .8s"><rect x="1" y="1" width="6" height="6" fill="#a86f00"/><rect x="0" y="2" width="8" height="4" fill="#a86f00"/><rect x="2" y="0" width="4" height="8" fill="#a86f00"/><rect x="2" y="1" width="4" height="6" fill="#ffd23f"/><rect x="1" y="2" width="6" height="4" fill="#ffd23f"/><rect x="3" y="2" width="2" height="4" fill="#e0a800"/></svg></div>
+<div class="float" style="--d: -200px; position: absolute; top: 72%; right: 8%"><svg class="spin" width="40" height="40" viewBox="0 0 8 8" shape-rendering="crispEdges" style="animation-delay: .2s"><rect x="1" y="1" width="6" height="6" fill="#a86f00"/><rect x="0" y="2" width="8" height="4" fill="#a86f00"/><rect x="2" y="0" width="4" height="8" fill="#a86f00"/><rect x="2" y="1" width="4" height="6" fill="#ffd23f"/><rect x="1" y="2" width="6" height="4" fill="#ffd23f"/><rect x="3" y="2" width="2" height="4" fill="#e0a800"/></svg></div>
+</div>
+<div class="swing" aria-hidden="true" style="position: absolute; top: 0; right: 16%; display: flex; flex-direction: column; align-items: center">
+<div style="display: flex; gap: 72px"><div style="width: 6px; height: 64px; background: #5c3a1a"></div><div style="width: 6px; height: 64px; background: #5c3a1a"></div></div>
+<div class="pf" style="background: #c98a4b; border: 6px solid #5c3a1a; color: #2a1a0a; font-size: 18px; padding: 14px 20px">SHOP</div>
+</div>
+<div style="position: relative; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
+<p class="tag" style="background: #1b1f3b; color: #ffd23f">LEVEL 3</p>
+<h2 class="pf" style="margin: 0; font-size: clamp(22px, 3.2vw, 36px); line-height: 1.4">Item shop: pilih paketmu</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Paket pembuatan token baru. Klik "Pilih paket" untuk langsung chat dengan tim kami.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; align-items: start">
+<sc-for list="{{packages}}" as="pk" hint-placeholder-count="3">
+<article class="pop" style="background: #fffaf0; border: 4px solid #1b1f3b; box-shadow: 8px 8px 0 #1b1f3b; display: flex; flex-direction: column">
+<div style="background: {{pk.band}}; color: #ffffff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 4px solid #1b1f3b">
+<span class="pf" style="font-size: 13px; line-height: 1.4">{{pk.name}}</span>
+<span class="pf" style="font-size: 10px; background: #1b1f3b; padding: 6px 8px">{{pk.lv}}</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3a3f5c">{{pk.summary}}</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="pf" style="font-size: clamp(16px, 1.8vw, 20px); line-height: 1.3">{{pk.price}}</span>
+<span style="font-size: 14px; color: #3a3f5c">per proyek</span>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 10px; border-top: 3px dashed #d9c9a8; padding-top: 16px">
+<sc-for list="{{pk.rows}}" as="rw" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<dt style="font-size: 12px; font-weight: 700; color: #a34a0b; text-transform: uppercase; letter-spacing: .04em">{{rw.k}}</dt>
+<dd style="margin: 0; font-size: 15px; line-height: 1.45">{{rw.v}}</dd>
+</div>
+</sc-for>
+</dl>
+<a class="btn" href="{{pk.link}}" target="_blank" rel="noopener" style="text-align: center; background: {{pk.band}}">▶ Pilih paket</a>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="level-4" style="position: relative; background: #5b3a8c; color: #ffffff; padding: 0 0 120px; overflow: hidden">
+<div class="float" aria-hidden="true" style="--d: 160px; position: absolute; inset: 0">
+<span class="twinkle" style="position: absolute; top: 18%; left: 8%; width: 6px; height: 6px; background: #ffffff"></span>
+<span class="twinkle" style="position: absolute; top: 40%; left: 92%; width: 6px; height: 6px; background: #ffd23f; animation-delay: .7s"></span>
+<span class="twinkle" style="position: absolute; top: 70%; left: 4%; width: 4px; height: 4px; background: #ffffff; animation-delay: 1.2s"></span>
+<span class="twinkle" style="position: absolute; top: 85%; left: 60%; width: 4px; height: 4px; background: #ffffff; animation-delay: .3s"></span>
+</div>
+<div class="sin pf" aria-hidden="true" style="--x: -100%; position: relative; background: #ffd23f; color: #1b1f3b; border-bottom: 4px solid #1f1238; padding: 18px 24px; font-size: clamp(12px, 1.6vw, 18px); text-align: center; white-space: nowrap; overflow: hidden">★ ACHIEVEMENT UNLOCKED ★ ACHIEVEMENT UNLOCKED ★ ACHIEVEMENT UNLOCKED ★</div>
+<div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+<p class="tag" style="background: #ffd23f; color: #1b1f3b">LEVEL 4 · GALERI</p>
+<h2 class="pf zin" style="margin: 0; transform-origin: left center; font-size: clamp(22px, 3.2vw, 36px); line-height: 1.4">Achievement unlocked</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #e9ddff">Nama, entitas, dan proyek yang terkait dengan perjalanan kami.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; align-items: start">
+<sc-for list="{{partners}}" as="pt" hint-placeholder-count="4">
+<div class="float" style="--d: {{pt.d}}">
+<article class="pop" style="background: #fffaf0; color: #1b1f3b; border: 4px solid #1f1238; box-shadow: 8px 8px 0 #1f1238; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #1f1238">
+<svg width="24" height="24" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="6" height="1" fill="#ffd23f"/><rect x="0" y="1" width="8" height="2" fill="#ffd23f"/><rect x="1" y="3" width="6" height="1" fill="#ffd23f"/><rect x="2" y="4" width="4" height="1" fill="#ffd23f"/><rect x="3" y="5" width="2" height="1" fill="#ffd23f"/><rect x="2" y="6" width="4" height="1" fill="#c79100"/><rect x="1" y="7" width="6" height="1" fill="#c79100"/></svg>
+<span class="pf" style="font-size: 9px; color: #ffd23f">UNLOCKED</span>
+</div>
+<div style="margin: 16px 16px 0; height: 120px; background: {{pt.bg}}; border: 4px solid #1f1238; display: flex; align-items: center; justify-content: center">
+<span class="pf" style="font-size: 26px; color: #ffffff; text-shadow: 3px 3px 0 #1f1238">{{pt.ini}}</span>
+</div>
+<div style="padding: 16px 16px 20px">
+<h3 class="pf" style="margin: 0; font-size: 13px; line-height: 1.6">{{pt.name}}</h3>
+</div>
+</article>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="level-5" style="position: relative; overflow: hidden; background: #14213d; color: #f4f1ff; padding: 96px 24px 120px">
+<div class="float pf" aria-hidden="true" style="--d: 180px; position: absolute; top: 60px; right: 3%; font-size: clamp(48px, 9vw, 120px); color: #1b2c52; white-space: nowrap">PARTY</div>
+<div class="float pf" aria-hidden="true" style="--d: -120px; position: absolute; bottom: 120px; left: 2%; font-size: clamp(32px, 6vw, 80px); color: #1b2c52; white-space: nowrap">SELECT</div>
+<div style="position: relative; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<p class="tag" style="background: #8ef0a5; color: #1b1f3b">LEVEL 5 · TIM KAMI</p>
+<h2 class="pf" style="margin: 0; font-size: clamp(22px, 3.2vw, 36px); line-height: 1.4">Meet our party</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #c9d3ee">Bersatu dalam visi, beragam dalam karya. Tim Mudapedia hadir untuk menghadirkan pengetahuan, kreativitas, dan solusi digital bagi generasi muda Indonesia.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<sc-for list="{{leads}}" as="ld" hint-placeholder-count="2">
+<article class="mem sin" style="--x: {{ld.x}}; background: #1e2a4a; border: 4px solid #0a0f1f; box-shadow: 6px 6px 0 #0a0f1f; padding: 24px; display: flex; align-items: center; gap: 20px">
+<svg width="96" height="96" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" style="flex: 0 0 auto; background: #2a3963"><rect x="2" y="0" width="4" height="1" fill="{{ld.hair}}"/><rect x="1" y="1" width="6" height="1" fill="{{ld.hair}}"/><rect x="2" y="2" width="4" height="3" fill="#e8b98a"/><rect x="1" y="2" width="1" height="2" fill="{{ld.hair}}"/><rect x="6" y="2" width="1" height="2" fill="{{ld.hair}}"/><rect x="3" y="3" width="1" height="1" fill="#1b1f3b"/><rect x="5" y="3" width="1" height="1" fill="#1b1f3b"/><rect x="1" y="5" width="6" height="3" fill="{{ld.shirt}}"/><rect x="3" y="5" width="2" height="1" fill="#e8b98a"/></svg>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="pf" style="font-size: 9px; color: #8ef0a5">PARTY MEMBER</span>
+<h3 class="pf" style="margin: 0; font-size: 18px">{{ld.name}}</h3>
+<span style="align-self: flex-start; font-size: 14px; font-weight: 700; color: #1b1f3b; background: {{ld.shirt}}; padding: 6px 10px">{{ld.role}}</span>
+</div>
+</article>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h3 class="pf" style="margin: 0; font-size: 14px; line-height: 1.6; color: #ffd23f">Guild magang</h3>
+<div role="group" aria-label="Pilih batch magang" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{batches}}" as="bt" hint-placeholder-count="2">
+<button class="tab" onClick="{{bt.pick}}" aria-pressed="{{bt.on}}" style="background: {{bt.bg}}; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left">
+<span>{{bt.name}}</span>
+<span style="font-size: 8px; color: {{bt.badgeColor}}">{{bt.badge}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 15px; color: #c9d3ee"><strong style="color: #ffffff">{{batch.name}}</strong> · {{batch.range}} · <span style="color: {{batch.statusColor}}; font-weight: 700">{{batch.status}}</span></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px">
+<sc-for list="{{interns}}" as="in" hint-placeholder-count="8">
+<article class="mem pop" style="background: #1e2a4a; border: 4px solid #0a0f1f; box-shadow: 4px 4px 0 #0a0f1f; padding: 16px 10px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg width="56" height="56" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" style="background: #2a3963"><rect x="2" y="0" width="4" height="1" fill="{{in.hair}}"/><rect x="1" y="1" width="6" height="1" fill="{{in.hair}}"/><rect x="2" y="2" width="4" height="3" fill="#e8b98a"/><rect x="1" y="2" width="1" height="2" fill="{{in.hair}}"/><rect x="6" y="2" width="1" height="2" fill="{{in.hair}}"/><rect x="3" y="3" width="1" height="1" fill="#1b1f3b"/><rect x="5" y="3" width="1" height="1" fill="#1b1f3b"/><rect x="1" y="5" width="6" height="3" fill="{{in.shirt}}"/><rect x="3" y="5" width="2" height="1" fill="#e8b98a"/></svg>
+<span class="pf" style="font-size: 11px">{{in.name}}</span>
+<span style="font-size: 12px; color: #c9d3ee">{{in.label}}</span>
+</article>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="level-6" style="position: relative; background: #0f1a30; color: #ffffff; padding: 96px 24px 120px; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0">
+<span class="twinkle" style="position: absolute; top: 60px; left: 12%; width: 6px; height: 6px; background: #ffffff"></span>
+<span class="twinkle" style="position: absolute; top: 140px; left: 78%; width: 6px; height: 6px; background: #ffd23f; animation-delay: .8s"></span>
+<span class="twinkle" style="position: absolute; top: 320px; left: 90%; width: 4px; height: 4px; background: #ffffff; animation-delay: 1.4s"></span>
+<span class="twinkle" style="position: absolute; top: 420px; left: 6%; width: 4px; height: 4px; background: #ffffff; animation-delay: .4s"></span>
+</div>
+<div class="float" aria-hidden="true" style="--d: 220px; position: absolute; top: 80px; right: 8%">
+<svg width="160" height="160" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="3" y="0" width="4" height="1" fill="#fff3c4"/><rect x="1" y="1" width="8" height="2" fill="#fff3c4"/><rect x="0" y="3" width="10" height="4" fill="#fff3c4"/><rect x="1" y="7" width="8" height="2" fill="#fff3c4"/><rect x="3" y="9" width="4" height="1" fill="#fff3c4"/><rect x="2" y="3" width="2" height="2" fill="#e6d59a"/><rect x="6" y="6" width="2" height="1" fill="#e6d59a"/><rect x="5" y="2" width="1" height="1" fill="#e6d59a"/></svg>
+</div>
+<div class="float" aria-hidden="true" style="--d: 90px; position: absolute; inset: 0">
+<span style="position: absolute; top: 30%; left: 30%; width: 4px; height: 4px; background: #9fb3ff"></span>
+<span style="position: absolute; top: 65%; left: 70%; width: 4px; height: 4px; background: #9fb3ff"></span>
+<span style="position: absolute; top: 80%; left: 18%; width: 4px; height: 4px; background: #9fb3ff"></span>
+</div>
+<div style="position: relative; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p class="tag" style="background: #7c9cff; color: #0f1a30">LEVEL 6 · TENTANG KAMI</p>
+<h2 class="pf" style="margin: 0; font-size: clamp(22px, 3.2vw, 36px); line-height: 1.4">Lore Mudapedia</h2>
+</div>
+<div role="group" aria-label="Pilih bagian" style="display: flex; gap: 12px; flex-wrap: wrap">
+<sc-for list="{{aboutTabs}}" as="tb" hint-placeholder-count="2">
+<button class="tab" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="background: {{tb.bg}}">{{tb.label}}</button>
+</sc-for>
+</div>
+<div ref="{{setDlg}}" style="background: #1a2a6c; border: 4px solid #ffffff; box-shadow: 0 0 0 4px #0a0f1f, 8px 8px 0 4px #0a0f1f; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 0 0 auto; background: #2c3f8f; padding: 8px; line-height: 0"><dc-import name="Rubi" size="{{rubiSmall}}" hint-size="80px,85px"></dc-import></div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p class="pf" style="margin: 0; font-size: 12px; color: #ffd23f">RUBI · {{about.label}}</p>
+<p style="margin: 0; min-height: 150px; font-size: 18px; line-height: 1.65; color: #ffffff"><span aria-hidden="true">{{typed}}</span><span class="sr">{{about.text}}</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="level-7" style="position: relative; overflow: hidden; background: #1b1f3b; color: #ffffff; padding: 96px 24px 120px">
+<div aria-hidden="true" class="pf" style="position: absolute; inset: 0; color: #2a3060">
+<span class="float" style="--d: 200px; position: absolute; top: 8%; left: 4%; font-size: 96px">?</span>
+<span class="float" style="--d: -140px; position: absolute; top: 40%; right: 5%; font-size: 140px">?</span>
+<span class="float" style="--d: 90px; position: absolute; bottom: 6%; left: 12%; font-size: 64px">?</span>
+<span class="float" style="--d: -60px; position: absolute; top: 12%; right: 26%; font-size: 48px">!</span>
+</div>
+<div class="float rubi-raft" style="--d: -80px; position: absolute; right: 4%; bottom: 0; display: flex; align-items: flex-end; gap: 8px">
+<p class="pf" style="margin: 0 0 100px; background: #ffffff; color: #1b1f3b; border: 4px solid #0a0f1f; padding: 10px; font-size: 9px; line-height: 1.6">Ada yang bisa<br>kubantu?</p>
+<dc-import name="Rubi" size="{{rubiMid}}" hint-size="112px,119px"></dc-import>
+</div>
+<div style="position: relative; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p class="tag" style="background: #ff8a3d; color: #1b1f3b">LEVEL 7 · FAQ</p>
+<h2 class="pf" style="margin: 0; font-size: clamp(22px, 3.2vw, 36px); line-height: 1.4">Tanya NPC</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #c9cdf0">Pertanyaan yang sering diajukan para petualang.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<details class="faq"><summary><span style="color: #ffd23f">?</span><span>Apa itu PT Mudapedia Digital Indonesia?</span></summary><p style="margin: 0; padding: 0 20px 20px 48px; font-size: 16px; line-height: 1.65; color: #dfe4ff">Perusahaan rintisan digital agency yang bergerak di Web3, blockchain, dan kripto. Kami membangun solusi inovatif yang membantu bisnis berkembang di dunia desentralisasi.</p></details>
+<details class="faq"><summary><span style="color: #ffd23f">?</span><span>Layanan apa saja yang ditawarkan?</span></summary><p style="margin: 0; padding: 0 20px 20px 48px; font-size: 16px; line-height: 1.65; color: #dfe4ff">Pembuatan token baru, lengkap dengan tambahan likuiditas, situs web dan domain gratis 1 tahun, buku putih dan peta jalan, media sosial (X/Twitter dan Telegram), promosi, sampai pendaftaran di Garuda Exchanger dan bursa lainnya. Tersedia Paket Dasar, Standar, dan Lanjutan.</p></details>
+<details class="faq"><summary><span style="color: #ffd23f">?</span><span>Bagaimana cara kerja sama dengan PT Mudapedia?</span></summary><p style="margin: 0; padding: 0 20px 20px 48px; font-size: 16px; line-height: 1.65; color: #dfe4ff">Hubungi kami lewat telepon atau WhatsApp di 0851-1983-6002, ceritakan proyekmu, lalu pilih paket yang paling sesuai.</p></details>
+<details class="faq"><summary><span style="color: #ffd23f">?</span><span>Siapa saja klien yang bisa menggunakan layanan Mudapedia?</span></summary><p style="margin: 0; padding: 0 20px 20px 48px; font-size: 16px; line-height: 1.65; color: #dfe4ff">Para pebisnis dan pemilik proyek yang ingin mengembangkan usahanya di dunia Web3, blockchain, dan kripto.</p></details>
+<details class="faq"><summary><span style="color: #ffd23f">?</span><span>Bagaimana cara menghubungi PT Mudapedia Digital Indonesia?</span></summary><p style="margin: 0; padding: 0 20px 20px 48px; font-size: 16px; line-height: 1.65; color: #dfe4ff">Telepon 0851-1983-6002 pada Senin–Jum'at, 08.00–16.00 WIB, atau datang ke Perum Gedong Blok. D No.5, Kertosari, Kec. Banyuwangi, Kabupaten Banyuwangi, Jawa Timur 68418.</p></details>
+</div>
+</div>
+</section>
+
+<section id="mulai" style="position: relative; overflow: hidden; background: #0b1026; color: #ffffff; padding: 110px 24px 0; text-align: center">
+<div aria-hidden="true" style="position: absolute; inset: 0">
+<span class="twinkle" style="position: absolute; top: 50px; left: 20%; width: 6px; height: 6px; background: #ffffff"></span>
+<span class="twinkle" style="position: absolute; top: 110px; left: 70%; width: 6px; height: 6px; background: #ffffff; animation-delay: 1s"></span>
+<span class="twinkle" style="position: absolute; top: 200px; left: 88%; width: 4px; height: 4px; background: #ffd23f; animation-delay: .5s"></span>
+<span class="twinkle" style="position: absolute; top: 260px; left: 8%; width: 4px; height: 4px; background: #ffffff; animation-delay: 1.6s"></span>
+<span class="twinkle" style="position: absolute; top: 30px; left: 48%; width: 4px; height: 4px; background: #ffffff; animation-delay: .2s"></span>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0">
+<svg class="burst" width="120" height="120" viewBox="0 0 9 9" shape-rendering="crispEdges" style="position: absolute; top: 60px; left: 10%"><rect x="4" y="0" width="1" height="2" fill="#ffd23f"/><rect x="4" y="7" width="1" height="2" fill="#ffd23f"/><rect x="0" y="4" width="2" height="1" fill="#ffd23f"/><rect x="7" y="4" width="2" height="1" fill="#ffd23f"/><rect x="1" y="1" width="1" height="1" fill="#ff8fae"/><rect x="7" y="1" width="1" height="1" fill="#ff8fae"/><rect x="1" y="7" width="1" height="1" fill="#ff8fae"/><rect x="7" y="7" width="1" height="1" fill="#ff8fae"/><rect x="4" y="4" width="1" height="1" fill="#ffffff"/></svg>
+<svg class="burst" width="160" height="160" viewBox="0 0 9 9" shape-rendering="crispEdges" style="position: absolute; top: 20px; right: 12%; animation-delay: .7s"><rect x="4" y="0" width="1" height="2" fill="#8ef0a5"/><rect x="4" y="7" width="1" height="2" fill="#8ef0a5"/><rect x="0" y="4" width="2" height="1" fill="#8ef0a5"/><rect x="7" y="4" width="2" height="1" fill="#8ef0a5"/><rect x="1" y="1" width="1" height="1" fill="#7c9cff"/><rect x="7" y="1" width="1" height="1" fill="#7c9cff"/><rect x="1" y="7" width="1" height="1" fill="#7c9cff"/><rect x="7" y="7" width="1" height="1" fill="#7c9cff"/><rect x="4" y="4" width="1" height="1" fill="#ffffff"/></svg>
+<svg class="burst" width="96" height="96" viewBox="0 0 9 9" shape-rendering="crispEdges" style="position: absolute; top: 280px; left: 24%; animation-delay: 1.3s"><rect x="4" y="0" width="1" height="2" fill="#ff8a3d"/><rect x="4" y="7" width="1" height="2" fill="#ff8a3d"/><rect x="0" y="4" width="2" height="1" fill="#ff8a3d"/><rect x="7" y="4" width="2" height="1" fill="#ff8a3d"/><rect x="1" y="1" width="1" height="1" fill="#ffd23f"/><rect x="7" y="1" width="1" height="1" fill="#ffd23f"/><rect x="1" y="7" width="1" height="1" fill="#ffd23f"/><rect x="7" y="7" width="1" height="1" fill="#ffd23f"/><rect x="4" y="4" width="1" height="1" fill="#ffffff"/></svg>
+</div>
+<div style="position: relative; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<p class="pf zin" aria-hidden="true" style="margin: 0 0 8px; font-size: clamp(28px, 6vw, 72px); color: #ffd23f; text-shadow: 6px 6px 0 #e8335f">GAME CLEAR!</p>
+<p class="tag" style="align-self: center; background: #e8335f; color: #ffffff">FINAL LEVEL</p>
+<h2 class="pf" style="margin: 0; font-size: clamp(24px, 4vw, 48px); line-height: 1.35">Join the party!</h2>
+<p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #c9cdf0">Mari ciptakan obsesi baru dengan diri kita!</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px">
+<a class="start" href="{{wa}}" target="_blank" rel="noopener" style="box-shadow: 6px 6px 0 #000000">▶ Chat WhatsApp</a>
+<a class="btn" href="tel:+6285119836002" style="background: #2b59c3">Telepon 0851-1983-6002</a>
+</div>
+<div style="width: 100%; margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: left">
+<div style="border: 4px solid #2c3f8f; background: #121a3d; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span class="pf" style="font-size: 10px; color: #ffd23f">JAM OPERASIONAL</span><span style="font-size: 15px; line-height: 1.5">Senin – Jum'at, 08.00 – 16.00 WIB</span></div>
+<div style="border: 4px solid #2c3f8f; background: #121a3d; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span class="pf" style="font-size: 10px; color: #ffd23f">TELEPON</span><span style="font-size: 15px; line-height: 1.5">0851-1983-6002</span></div>
+<div style="border: 4px solid #2c3f8f; background: #121a3d; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span class="pf" style="font-size: 10px; color: #ffd23f">ALAMAT</span><span style="font-size: 15px; line-height: 1.5">Perum Gedong Blok. D No.5, Kertosari, Kec. Banyuwangi, Kabupaten Banyuwangi, Jawa Timur 68418</span></div>
+</div>
+</div>
+<div style="position: relative; margin-top: 56px; display: flex; flex-direction: column; align-items: center">
+<div class="bob"><dc-import name="Rubi" size="{{rubiHero}}" hint-size="200px,213px"></dc-import></div>
+<div aria-hidden="true" style="width: 100%; height: 14px; background: #2f7a3a; border-top: 6px solid #245e2d"></div>
+<div class="dirtN" style="width: 100%; padding: 28px 24px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<nav aria-label="Tautan perusahaan" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px">
+<a href="#level-6" style="font-size: 14px; color: #ffe3b0; padding: 12px 4px">Tentang Kami</a>
+<a href="#level-5" style="font-size: 14px; color: #ffe3b0; padding: 12px 4px">Tim Kami</a>
+<a href="#level-3" style="font-size: 14px; color: #ffe3b0; padding: 12px 4px">Harga</a>
+<a href="#level-4" style="font-size: 14px; color: #ffe3b0; padding: 12px 4px">Galeri</a>
+</nav>
+<p style="margin: 0; font-size: 14px; color: #e0d4c8">© 2026 MudaPedia. All rights reserved.</p>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9900}}'>
+class Component extends DCLogic {
+  aboutTexts() {
+    return [
+      { label: 'VISI', text: 'Kami menjadi Perusahaan Digital Agency yang terdepan dalam membantu para pebisnis mengembangkan usahanya.' },
+      { label: 'MISI', text: 'Memahami bahwa era digital telah membuka pintu menuju peluang yang tak terbatas, dan kami hadir sebagai solusi yang cerdas dan terpercaya untuk membantu Anda mengembangkan bisnis dalam dunia yang terus berubah. Sebagai perusahaan inovatif, kami menawarkan rangkaian layanan yang dirancang khusus untuk memenuhi kebutuhan bisnis modern.' }
+    ];
+  }
+  startType() {
+    if (this._iv) clearInterval(this._iv);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ chars: null }); return; }
+    this.setState({ chars: 0 });
+    this._iv = setInterval(() => {
+      const st = this.state || {};
+      const full = this.aboutTexts()[st.ab || 0].text.length;
+      const c = (st.chars || 0) + 3;
+      if (c >= full) { clearInterval(this._iv); this._iv = null; this.setState({ chars: null }); }
+      else this.setState({ chars: c });
+    }, 30);
+  }
+  componentWillUnmount() {
+    if (this._iv) clearInterval(this._iv);
+    clearTimeout(this._shT);
+    if (this._io) this._io.disconnect();
+  }
+  renderVals() {
+    const s = this.state || {};
+    const mx = s.mx || 0, my = s.my || 0;
+    const t = (k) => 'translate(' + (-mx * k).toFixed(1) + 'px, ' + (-my * k * 0.5).toFixed(1) + 'px)';
+    if (!this._onMove) {
+      this._onMove = (e) => {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        this._p = { mx: ((e.clientX - r.left) / r.width - 0.5) * 2, my: ((e.clientY - r.top) / r.height - 0.5) * 2 };
+        if (!this._raf) this._raf = requestAnimationFrame(() => { this._raf = null; this.setState(this._p); });
+      };
+      this._onLeave = () => { this._p = { mx: 0, my: 0 }; this.setState({ mx: 0, my: 0 }); };
+      this._setDlg = (el) => {
+        if (!el || this._io || typeof IntersectionObserver === 'undefined') return;
+        this._io = new IntersectionObserver((ents) => {
+          if (ents[0].isIntersecting && !this._typedOnce) { this._typedOnce = true; this.startType(); }
+        }, { threshold: 0.4 });
+        this._io.observe(el);
+      };
+    }
+    const waBase = 'https://wa.me/6285119836002?text=';
+    const wa = waBase + encodeURIComponent('Halo Mudapedia, saya ingin konsultasi proyek.');
+
+    const def = s.defeated || {};
+    const base = [
+      { id: 'mulai', name: 'Bingung Mulai Token', hint: 'Mau rilis koin, tapi tidak tahu mulai dari mana.', fix: 'Beres! Token dibuat lewat paket yang jelas.', color: '#7c5cff' },
+      { id: 'arah', name: 'Proyek Tanpa Arah', hint: 'Belum ada buku putih dan peta jalan.', fix: 'Beres! Buku putih & peta jalan disiapkan.', color: '#22b8a7' },
+      { id: 'sepi', name: 'Komunitas Sepi', hint: 'X/Twitter dan Telegram masih kosong.', fix: 'Beres! Media sosial siap, plus promosi.', color: '#ff8a3d' },
+      { id: 'listing', name: 'Susah Listing', hint: 'Token belum bisa diperdagangkan.', fix: 'Beres! Didaftarkan di Garuda Exchanger & bursa lainnya.', color: '#9aa0b5' }
+    ];
+    const monsters = base.map((m) => {
+      const d = !!def[m.id];
+      return {
+        ...m, defeated: d, alive: !d,
+        status: d ? m.fix : m.hint,
+        statusColor: d ? '#8ef0a5' : '#d4cdf3',
+        aria: (d ? 'Munculkan lagi monster ' : 'Serang monster ') + m.name,
+        hit: () => {
+          const cur = (this.state && this.state.defeated) || {};
+          this.setState({ defeated: { ...cur, [m.id]: !cur[m.id] }, shake: !cur[m.id] });
+          clearTimeout(this._shT);
+          this._shT = setTimeout(() => this.setState({ shake: false }), 380);
+        }
+      };
+    });
+    const count = monsters.filter((m) => m.defeated).length;
+
+    const networks = [{ l: 'SOLANA' }, { l: 'SUI' }, { l: 'ETH' }, { l: 'BNB' }, { l: 'TRON' }];
+    const islands = [
+      { n: 1, title: 'Pembuatan Token', desc: 'Token baru dengan supply koin dan tambahan likuiditas sesuai paket.', flag: '#e8335f', dark: '#b5173f', items: [{ l: 'Supply koin' }, { l: 'Likuiditas' }] },
+      { n: 2, title: 'Situs Web + Domain', desc: 'Situs web untuk proyekmu, plus domain gratis 1 tahun.', flag: '#ff8a3d', dark: '#a34a0b', items: [{ l: 'Situs web' }, { l: 'Domain 1 tahun' }] },
+      { n: 3, title: 'Buku Putih & Peta Jalan', desc: 'Dokumen yang menjelaskan proyekmu dan rencananya ke depan.', flag: '#22b8a7', dark: '#0f6d63', items: [{ l: 'Whitepaper' }, { l: 'Roadmap' }] },
+      { n: 4, title: 'Media Sosial & Promosi', desc: 'Akun X/Twitter dan Telegram, plus postingan promosi di paket Standar dan Lanjutan.', flag: '#7c5cff', dark: '#5236c9', items: [{ l: 'X/Twitter' }, { l: 'Telegram' }] },
+      { n: 5, title: 'Listing Bursa', desc: 'Token didaftarkan di Garuda Exchanger dan bursa lainnya.', flag: '#ffd23f', dark: '#8a5a00', items: [{ l: 'Garuda Exchanger' }, { l: 'Bursa lainnya' }] }
+    ];
+
+    const pk = (name, lv, band, summary, price, supply, liq, sosmed, listing, promo) => ({
+      name, lv, band, summary, price,
+      link: waBase + encodeURIComponent('Halo Mudapedia, saya tertarik dengan ' + name + '.'),
+      rows: [
+        { k: 'Jaringan token', v: 'Pembuatan token di jaringan SOLANA' },
+        { k: 'Supply koin', v: supply },
+        { k: 'Tambahan likuiditas', v: liq },
+        { k: 'Media sosial', v: sosmed },
+        { k: 'Situs web', v: 'Situs Web + Domain Gratis 1 Tahun' },
+        { k: 'Dokumen', v: 'Buku Putih & Peta Jalan' },
+        { k: 'Listing / bursa', v: listing },
+        { k: 'Promosi', v: promo }
+      ]
+    });
+    const packages = [
+      pk('Paket Dasar', 'LV 1', '#22b8a7', 'Fitur penting untuk membuat token dasar.', 'Rp 35.500.000', '1 Juta', 'Rp 900.000', 'X/Twitter, Telegram (5 anggota)', 'Daftar Garuda Exchanger & Bursa Lainnya', '—'),
+      pk('Paket Standar', 'LV 2', '#2b59c3', 'Fitur penting untuk membuat token standar.', 'Rp 70.000.000', '5 Juta', 'Rp 1.500.000', 'X/Twitter, Telegram (50 anggota)', 'Daftar Garuda Exchanger & Bursa Lainnya', '2 postingan pertama untuk promosi'),
+      pk('Paket Lanjutan', 'LV 3', '#e8335f', 'Fitur penting untuk membuat token canggih.', 'Rp 120.000.000', '10 Juta', 'Rp 5.000.000', 'X/Twitter, Telegram (100 anggota)', 'Daftar Garuda Exchanger & Bursa Lainnya + Pencatatan eksklusif di Garuda Exchanger dan Bursa lainnya', '10 postingan pertama untuk promosi')
+    ];
+
+    const partners = [
+      { name: 'Digital Blockchain Indonesia', ini: 'DBI', bg: '#2b59c3', d: '30px' },
+      { name: 'Official Pavo', ini: 'OP', bg: '#22b8a7', d: '80px' },
+      { name: 'Nagapara', ini: 'NG', bg: '#e8335f', d: '50px' },
+      { name: 'Gaswin Artha Suar', ini: 'GAS', bg: '#ff8a3d', d: '100px' }
+    ];
+
+    const leads = [
+      { name: 'Iqbal', role: 'Backend Developer', hair: '#1b1f3b', shirt: '#8ef0a5', x: '-260px' },
+      { name: 'Theo', role: 'Frontend Developer', hair: '#5c3a1a', shirt: '#ffd23f', x: '260px' }
+    ];
+    const hairs = ['#1b1f3b', '#5c3a1a', '#3b2a1a', '#7a4c22'];
+    const shirts = ['#e8335f', '#22b8a7', '#7c5cff', '#ff8a3d', '#2b59c3', '#ffd23f', '#8ef0a5', '#ff8fae'];
+    // Data batch magang: nanti diisi dari admin panel. Batch yang tanggalnya mencakup hari ini otomatis tampil.
+    const batchData = [
+      { id: 'prev', name: 'Batch [sebelumnya]', start: '2026-01-05', end: '2026-06-30', members: ['[Nama]', '[Nama]', '[Nama]', '[Nama]'] },
+      { id: 'now', name: 'Batch [sekarang]', start: '2026-07-01', end: '2027-01-31', members: ['Joko', 'Izza', 'Zulfa', 'Jenny', 'Feni', 'Filfia', 'Gita', 'Wulan'] }
+    ];
+    const d0 = new Date();
+    const today = d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2, '0') + '-' + String(d0.getDate()).padStart(2, '0');
+    const fmt = (iso) => { try { return new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return iso; } };
+    const withStatus = batchData.map((b) => ({ ...b, st: today < b.start ? 'next' : (today > b.end ? 'past' : 'now') }));
+    const current = withStatus.find((b) => b.st === 'now') || withStatus.filter((b) => b.st === 'past').slice(-1)[0] || withStatus[0];
+    const selId = s.batch || current.id;
+    const stInfo = { now: ['SEDANG BERJALAN', '#8ef0a5', 'Sedang magang'], past: ['ALUMNI', '#ffb27a', 'Alumni magang'], next: ['SEGERA', '#9fb3ff', 'Segera bergabung'] };
+    const batches = withStatus.map((b) => ({
+      name: b.name, on: b.id === selId, bg: b.id === selId ? '#ffd23f' : '#c9cdf0',
+      badge: stInfo[b.st][0], badgeColor: '#1b1f3b',
+      pick: () => this.setState({ batch: b.id })
+    }));
+    const selB = withStatus.find((b) => b.id === selId) || current;
+    const batch = { name: selB.name, range: fmt(selB.start) + ' – ' + fmt(selB.end), status: stInfo[selB.st][0], statusColor: stInfo[selB.st][1] };
+    const interns = selB.members.map((name, i) => ({ name, label: stInfo[selB.st][2], hair: hairs[i % hairs.length], shirt: shirts[i % shirts.length] }));
+
+    const texts = this.aboutTexts();
+    const ai = s.ab || 0;
+    const about = texts[ai];
+    const typed = s.chars == null ? about.text : about.text.slice(0, s.chars);
+    const aboutTabs = texts.map((tx, i) => ({
+      label: tx.label, on: i === ai, bg: i === ai ? '#ffd23f' : '#c9cdf0',
+      pick: () => this.setState({ ab: i }, () => this.startType())
+    }));
+
+    return {
+      t0: t(6), t1: t(4), t2: t(10), t3: t(16), t4: t(26), t5: t(36),
+      onMove: this._onMove, onLeave: this._onLeave, setDlg: this._setDlg,
+      wa, monsters, count, allDone: count === monsters.length,
+      networks, islands, packages, partners, leads, interns, batches, batch,
+      shakeCls: s.shake ? 'shake' : '',
+      about, typed, aboutTabs,
+      rubiBig: 140, rubiMid: 112, rubiSmall: 80, rubiHero: 200
+    };
+  }
+}
+</script>
+</body>
+</html>

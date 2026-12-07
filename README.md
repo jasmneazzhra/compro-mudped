@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# Mudapedia: Company Profile
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Landing page company profile PT Mudapedia Digital Indonesia, bertema game 2D pixel-art
+("scroll = naik level") dengan maskot Rubi.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- Stack: Next.js (App Router), TypeScript, Tailwind v4, GSAP + Lenis, Payload CMS 3,
+  Neon Postgres, Cloudinary, Vercel.
+- Acuan desain: `design-reference/Main.dc.html` dan `design-reference/Rubi.dc.html`.
+- Aturan proyek: `CLAUDE.md`.
 
-## 🚀 Project Structure
+## Setup lokal
+1. Salin `.env.example` ke `.env` lalu isi. `DATABASE_URI` = **branch Neon untuk development**
+   (bukan produksi).
+2. `npm install`
+3. `npm run dev` sekali (membuat tabel), lalu `npm run seed` (isi awal dari desain).
+4. Situs di http://localhost:3000, admin di http://localhost:3000/admin (buat akun admin pertama di sana).
 
-Inside of your Astro project, you'll see the following folders and files:
+## Deploy ke Vercel
+1. **Neon**: buat project, ambil connection string *pooled* branch `main` (produksi).
+2. **Cloudinary**: ambil Cloud name, API key, API secret dari dashboard.
+3. **Vercel** → Import repo → Environment Variables (Production):
+   `DATABASE_URI`, `PAYLOAD_SECRET` (acak baru), `NEXT_PUBLIC_SERVER_URL` (domain final),
+   `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
+   Node.js 24.x (diatur `engines` di package.json). Build command sudah diatur `vercel.json`:
+   `npm run ci` = `payload migrate` (buat/ubah tabel) lalu `next build`.
+4. Deploy pertama. Lalu isi konten awal **sekali** dari komputer lokal, ke database produksi:
+   `DATABASE_URI="<url produksi>" npm run seed` (tidak menimpa data yang sudah ada).
+5. Buka `https://<domain>/admin`, buat akun admin pertama, simpan sekali apa saja
+   (atau Redeploy) supaya halaman dibangun ulang dengan konten.
+6. Cek: `https://<domain>/robots.txt`, `/sitemap.xml`, dan pratinjau link di
+   https://www.opengraph.xyz atau dengan membagikan link di WhatsApp.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+### Mengubah struktur CMS (field/collection baru)
+1. Ubah config di `src/payload/`, cek di `npm run dev` (branch development).
+2. `npm run migrate:create nama-perubahan` → commit file baru di `src/migrations/`.
+3. Deploy: Vercel menjalankan migrasi otomatis lewat `npm run ci`.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+> Jangan jalankan `npm run dev` dengan `DATABASE_URI` produksi: mode dev menyinkronkan skema
+> langsung (push) dan meninggalkan penanda yang membuat `payload migrate` berhenti di Vercel.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Cek kualitas
+Dengan `npm run dev` (atau `npm start` setelah build) berjalan:
+- `npm run qa`: tata letak 320–1440px (overflow, target sentuh), aksesibilitas (axe, WCAG AA,
+  termasuk kontras), keyboard, dan reduced motion.
+- `node tools/qa-perf.mjs http://localhost:3000/`: ukuran JS/CSS/font, LCP, CLS, long task saat scroll
+  (ukur pada build produksi).

@@ -1,0 +1,403 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+ * Design tokens Mudapedia (sumber: design-reference/Main.dc.html).
+ * Palet bawaan Tailwind, radius, dan shadow dimatikan supaya hanya
+ * token pixel-art ini yang bisa dipakai.
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Brand */
+  --color-ink: #1b1f3b;
+  --color-ink-shadow: #0d1024;
+  --color-ink-line: #3a4070;
+  --color-ink-soft: #c9cdf0;
+  --color-ruby: #e8335f;
+  --color-ruby-hover: #c81f4b;
+  --color-ruby-dark: #b5173f;
+  --color-ruby-outline: #4a0d22;
+  --color-ruby-light: #ff8fae;
+  --color-ruby-blush: #ffb3c7;
+  --color-gold: #ffd23f;
+  --color-gold-mid: #e0a800;
+  --color-gold-dark: #a86f00;
+  --color-gold-pale: #fff3b0;
+  --color-exp: #8ef0a5;
+  --color-teal: #22b8a7;
+  --color-hero-blue: #2b59c3;
+  --color-hero-blue-dark: #1d3d8f;
+  --color-violet: #7c5cff;
+  --color-orange: #ff8a3d;
+  --color-paper: #fffaf0;
+  --color-paper-text: #3a3f5c;
+  --color-steel: #dfe6f0;
+  --color-steel-dark: #9aa6b8;
+  --color-wood: #c98a4b;
+  --color-wood-dark: #5c3a1a;
+
+  /* Latar per level (palet detail ditambah per tahap) */
+  --color-lv0-sky: #8fd3ff;
+  --color-lv0-sky-1: #a3dcff;
+  --color-lv0-sky-2: #b8e5ff;
+  --color-lv0-sky-3: #cdeeff;
+  --color-lv0-sky-4: #e2f6ff;
+  --color-lv0-grass: #6fd65a;
+  --color-lv0-grass-edge: #4caf50;
+  --color-lv0-mountain: #9aa4e6;
+  --color-lv0-hill: #4fb96a;
+  --color-lv0-dirt: #8a5a2b;
+  --color-lv0-dirt-dark: #7a4c22;
+  --color-cloud-shade: #e3f2ff;
+  --color-wood-ink: #2a1a0a;
+  --color-lv1-bg: #241a45;
+  --color-lv1-pillar: #2c2156;
+  --color-lv1-pillar-edge: #1d1540;
+  --color-lv1-card: #2f2459;
+  --color-lv1-card-hover: #3a2d6e;
+  --color-lv1-outline: #120c26;
+  --color-lv1-text: #f4f1ff;
+  --color-lv1-muted: #d4cdf3;
+  --color-torch: #ffb000;
+  --color-torch-glow: #ff6a00;
+
+  --color-lv2-bg: #1f6fbf;
+  --color-lv2-ripple: #4a90d9;
+  --color-lv2-water: #175a9e;
+  --color-lv2-water-2: #2a7fd0;
+  --color-lv2-foam: #8cc4f5;
+  --color-lv2-text: #eaf3ff;
+  --color-raft: #a86b35;
+
+  --color-lv3-bg: #ffb266;
+  --color-lv3-band-1: #ffcf8a;
+  --color-lv3-band-2: #ffc07a;
+  --color-lv3-band-4: #ffa25a;
+  --color-lv3-label: #a34a0b;
+  --color-lv3-dash: #d9c9a8;
+
+  --color-lv4-bg: #5b3a8c;
+  --color-lv4-outline: #1f1238;
+  --color-lv4-text: #e9ddff;
+
+  --color-lv5-bg: #14213d;
+  --color-lv5-card: #1e2a4a;
+  --color-lv5-outline: #0a0f1f;
+  --color-lv5-avatar: #2a3963;
+  --color-lv5-bg-text: #1b2c52;
+  --color-lv5-muted: #c9d3ee;
+
+  --color-lv6-bg: #0f1a30;
+  --color-lv6-tag: #7c9cff;
+  --color-lv6-portrait: #2c3f8f;
+  --color-lv6-star: #9fb3ff;
+  --color-dialog: #1a2a6c;
+
+  --color-lv7-symbol: #2a3060;
+  --color-lv7-answer: #dfe4ff;
+
+  --color-final-bg: #0b1026;
+  --color-final-card: #121a3d;
+  --color-final-line: #2c3f8f;
+  --color-final-grass: #2f7a3a;
+  --color-final-grass-edge: #245e2d;
+  --color-final-dirt: #4a3020;
+  --color-final-dirt-dark: #3d2718;
+  --color-final-link: #ffe3b0;
+  --color-final-copy: #e0d4c8;
+
+  /* Tipografi: --font-press-start & --font-inter disuntik next/font */
+  --font-*: initial;
+
+  /* Sudut selalu tajam */
+  --radius-*: initial;
+
+  /* Bayangan pixel: keras, tanpa blur. Warna bisa diganti: shadow-px-md shadow-ink-shadow */
+  --shadow-*: initial;
+  --shadow-px-sm: 4px 4px 0 #0d1024;
+  --shadow-px-md: 6px 6px 0 #0d1024;
+  --shadow-px-lg: 8px 8px 0 #0d1024;
+
+  /* Mobile <= 760px, desktop >= 761px */
+  --breakpoint-md: 47.5625rem;
+
+  /* Animasi idle: selalu steps(), tidak ada easing halus */
+  --animate-bob: bob 1.6s steps(2) infinite;
+  --animate-wob: bob 1s steps(2) infinite;
+  --animate-blink: blink 1.2s steps(1) infinite;
+  --animate-twinkle: blink 2.4s steps(1) infinite;
+  --animate-spin-coin: spin-coin 1.2s steps(2) infinite;
+  --animate-flick: flick 0.6s steps(2) infinite;
+  --animate-swing: swing 2.4s steps(4) infinite;
+  --animate-burst: burst 2s steps(6) infinite;
+  --animate-shake: shake 0.35s steps(4);
+  /* Awan: 90px dalam 30s, maju 1px per langkah */
+  --animate-drift: drift 30s steps(90) infinite alternate;
+
+  /* Monster kalah → koin: rotasi -90° → 0° dalam langkah 45° */
+  --animate-boom: boom 0.45s steps(2) both;
+  /* "+100 EXP" naik */
+  --animate-exp-up: exp-up 0.9s steps(6) both;
+  /* Panel "Quest diterima!": membesar dalam 3 langkah */
+  --animate-pop-in: pop-in 0.45s steps(3) both;
+
+  @keyframes pop-in {
+    from {
+      scale: 0.25;
+      opacity: 0;
+    }
+  }
+
+  @keyframes boom {
+    from {
+      scale: 0.2;
+      rotate: -90deg;
+    }
+    to {
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+  @keyframes exp-up {
+    to {
+      translate: 0 -56px;
+      opacity: 0;
+    }
+  }
+  @keyframes drift {
+    to {
+      translate: 90px 0;
+    }
+  }
+
+  @keyframes bob {
+    50% {
+      translate: 0 -6px;
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes spin-coin {
+    50% {
+      scale: 0.3 1;
+    }
+  }
+  @keyframes flick {
+    50% {
+      opacity: 0.65;
+      scale: 1 0.8;
+    }
+  }
+  @keyframes swing {
+    50% {
+      rotate: 5deg;
+    }
+  }
+  @keyframes burst {
+    0% {
+      scale: 0.2;
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      scale: 1.5;
+      opacity: 0;
+    }
+  }
+  @keyframes shake {
+    25% {
+      translate: -8px 4px;
+    }
+    50% {
+      translate: 6px -6px;
+    }
+    75% {
+      translate: -4px 2px;
+    }
+  }
+}
+
+/* Layout khusus saat efek scroll berat aktif: desktop (≥761px) dan tanpa reduced-motion.
+   Dipakai Level 2 (pin + geser horizontal). Di luar kondisi ini, layout biasa (vertikal). */
+@custom-variant pin (@media (width >= 47.5625rem) and (prefers-reduced-motion: no-preference));
+
+@theme inline {
+  --font-pixel: var(--font-press-start), monospace;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    /* --header-h diisi Header lewat ResizeObserver */
+    scroll-padding-top: var(--header-h, 0px);
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img,
+  canvas {
+    image-rendering: pixelated;
+  }
+  a {
+    color: var(--color-gold);
+  }
+  a:hover {
+    color: var(--color-white);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Teks khusus pembaca layar */
+@utility sr-only-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/*
+ * Fokus keyboard: cincin dua warna (ink di dalam, gold di luar) supaya terlihat di latar
+ * gelap maupun terang. Sudut tajam, tanpa blur. Sengaja di luar @layer supaya menang atas
+ * utility shadow-px-* (bayangan pixel diganti cincin selama elemen difokus).
+ */
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 0;
+  box-shadow: 0 0 0 7px var(--color-gold);
+}
+/* Tujuan lompatan anchor (section/main dengan tabindex -1) tidak perlu cincin. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/*
+ * Tipografi baca artikel (/artikel/[slug]). Inter 18px, baris lega; lebar dibatasi ~70
+ * karakter oleh pembungkus (max-w-[65ch] ≈ 70 karakter Inter). Heading pixel, sudut tajam, tanpa blur.
+ */
+@layer components {
+  .article-body {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--color-ink);
+    overflow-wrap: break-word;
+  }
+  .article-body > * + * {
+    margin-top: 1.25em;
+  }
+  .article-body p {
+    margin: 0;
+  }
+  .article-body h2,
+  .article-body h3 {
+    margin: 2.2em 0 0;
+    font-family: var(--font-pixel);
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+  .article-body h2 {
+    font-size: clamp(15px, 1.8vw, 18px);
+  }
+  .article-body h3 {
+    font-size: 13px;
+  }
+  .article-body h4,
+  .article-body h5,
+  .article-body h6 {
+    margin: 1.8em 0 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .article-body :is(h2, h3, h4, h5, h6) + * {
+    margin-top: 0.8em;
+  }
+  .article-body a {
+    color: var(--color-ruby-hover);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .article-body a:hover {
+    color: var(--color-ruby-dark);
+  }
+  .article-body strong {
+    font-weight: 700;
+  }
+  .article-body :is(ul, ol) {
+    margin-bottom: 0;
+    padding-left: 1.4em;
+  }
+  .article-body li + li {
+    margin-top: 0.4em;
+  }
+  .article-body ul {
+    list-style: square;
+  }
+  .article-body blockquote {
+    margin-inline: 0;
+    border-left: 6px solid var(--color-gold-dark);
+    background: #fff3d6;
+    padding: 0.9em 1.1em;
+    color: var(--color-paper-text);
+  }
+  .article-body code {
+    background: #f1e7d3;
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+  }
+  .article-body figure {
+    margin-inline: 0;
+  }
+  .article-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 4px solid var(--color-ink);
+    image-rendering: pixelated;
+  }
+  .article-body hr {
+    border: 0;
+    border-top: 4px dashed var(--color-lv3-dash);
+    margin-block: 2em;
+  }
+}
