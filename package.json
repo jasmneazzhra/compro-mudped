@@ -19,7 +19,8 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "seed": "cross-env NODE_ENV=production NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
     "shot": "node tools/shot.mjs",
-    "qa": "node tools/qa-layout.mjs && node tools/qa-a11y.mjs && node tools/qa-keyboard.mjs && node tools/qa-motion.mjs"
+    "qa": "node tools/qa-layout.mjs && node tools/qa-a11y.mjs && node tools/qa-keyboard.mjs && node tools/qa-motion.mjs && node tools/qa-rubi.mjs",
+    "test": "node --test \"tools/*.test.mjs\""
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",

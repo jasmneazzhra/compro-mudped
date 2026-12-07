@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { PixelSprite } from '@/components/pixel/PixelSprite'
-import { Rubi } from '@/components/pixel/Rubi'
+import { RubiTrigger } from '@/components/rubi/RubiTrigger'
 import { burst } from '@/components/pixel/sprites/game'
 import { useScrollFx } from '@/components/motion/useScrollFx'
 import { PixelButton, Tag } from '@/components/ui/pixel-ui'
@@ -84,7 +84,7 @@ export function Final({ content }: { content: FinalContent }) {
 
       <div className="relative -mx-6 mt-14 flex flex-col items-center">
         <div className="animate-bob">
-          <Rubi size={208} label="Rubi, maskot Mudapedia" />
+          <RubiTrigger size={208} />
         </div>
         <div aria-hidden="true" className="h-3.5 w-full border-t-[6px] border-final-grass-edge bg-final-grass" />
         <footer className="box-border flex w-full flex-col items-center gap-3.5 bg-[repeating-conic-gradient(var(--color-final-dirt)_0_25%,var(--color-final-dirt-dark)_0_50%)] bg-[length:32px_32px] px-6 py-7">

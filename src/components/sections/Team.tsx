@@ -5,7 +5,7 @@ import { PixelSprite } from '@/components/pixel/PixelSprite'
 import { avatar } from '@/components/pixel/sprites/game'
 import { useScrollFx } from '@/components/motion/useScrollFx'
 import { Lead, SectionTitle, Tag } from '@/components/ui/pixel-ui'
-import { Rubi } from '@/components/pixel/Rubi'
+import { RubiTrigger } from '@/components/rubi/RubiTrigger'
 import { registrationOpenOn } from '@/lib/internship'
 import { InternApplyForm, type RecruitContent } from './InternApplyForm'
 
@@ -198,8 +198,8 @@ export function Team({ content, serverToday }: { content: TeamContent; serverTod
               className="border-4 border-lv5-outline bg-lv5-card shadow-px-md shadow-lv5-outline"
             >
               <div className="flex flex-wrap items-center gap-5 p-5 md:flex-nowrap md:p-6">
-                <div aria-hidden="true" className="flex-none animate-bob max-md:hidden">
-                  <Rubi size={64} />
+                <div className="flex-none animate-bob max-md:hidden">
+                  <RubiTrigger size={64} />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-3 max-md:basis-full">
                   <Tag className="bg-exp text-ink">{r.tag}</Tag>

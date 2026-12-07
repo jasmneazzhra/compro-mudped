@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { Rubi } from '@/components/pixel/Rubi'
+import { RubiTrigger } from '@/components/rubi/RubiTrigger'
 import { useScrollFx } from '@/components/motion/useScrollFx'
 import { Bubble, Lead, SectionTitle, Tag } from '@/components/ui/pixel-ui'
 
@@ -38,7 +38,7 @@ export function Faq({ content }: { content: FaqContent }) {
       {/* Rubi + balon di margin kanan; hanya ≥1280px supaya tidak tertutup kartu FAQ */}
       <div data-float="-80" className="absolute right-[4%] bottom-0 flex flex-col items-center gap-3 max-xl:hidden">
         <Bubble className="border-lv5-outline p-2.5 text-[9px] whitespace-pre-line">{content.bubble}</Bubble>
-        <Rubi size={112} />
+        <RubiTrigger size={112} />
       </div>
 
       <div className="relative mx-auto flex max-w-[900px] flex-col gap-7">

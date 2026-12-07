@@ -49,7 +49,7 @@ for (const w of [375, 1440]) {
   const named = await p.getByRole('button', { name: /^Serang monster \S/ }).count()
   ok(named === await p.locator('#level-1 button[aria-pressed]').count(), `semua tombol monster bernama "Serang monster …" (${named})`)
 
-  const tabs = p.locator('#level-5 button')
+  const tabs = p.locator('#level-5 button:not([aria-haspopup])')
   await tabs.first().focus(); await p.keyboard.press('Enter')
   ok((await p.locator('#level-5').innerText()).includes('Alumni magang'), 'Enter di tab batch pindah ke batch alumni')
   await p.close()

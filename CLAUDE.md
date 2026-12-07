@@ -37,6 +37,13 @@ Urutan section (id anchor tetap seperti referensi):
 - `src/app/(payload)/`: admin & API Payload (file hasil generate, jangan diubah manual).
 - `src/components/pixel/`: `PixelSprite` + data sprite di `sprites/`. `<Rubi size />` membulatkan
   `size` ke kelipatan 16 (skala bulat): 140→144, 112→112, 80→80, 200→208.
+- Lemari Rubi (ganti outfit): `src/components/pixel/rubi-outfit.ts` = satu sumber kunci pilihan, warna,
+  validasi, CSS lapisan (`layerCss`) dan skrip boot `<head>` (`bootScript`, tanpa kedipan); file ini TANPA
+  import supaya `npm test` (node --test `tools/*.test.mjs`) bisa menjalankannya. Bentuk perlengkapan di
+  `sprites/rubi-gear.ts`. `<Rubi>` tanpa `outfit` = mode global (fill `var(--rubi-*)` + grup
+  `data-rubi-layer`, diatur atribut `data-rubi-*` di `<html>`); dengan `outfit` = hex eksplisit (pratinjau, OG).
+  Provider + `<dialog>` di `src/components/rubi/` (dipasang di layout); Rubi yang bisa diklik = `<RubiTrigger>`.
+  Teks dari global Payload `rubi-wardrobe` (`getRubiWardrobe`). Simpanan: localStorage `rubi-outfit-v1`.
 - `src/components/motion/SmoothScroll.tsx`: satu-satunya instance Lenis + sinkron GSAP; juga
   menangani klik anchor. Offset header lewat `scroll-padding-top: var(--header-h)`; jangan tambah
   offset lagi di `lenis.scrollTo`.
@@ -72,7 +79,7 @@ Urutan section (id anchor tetap seperti referensi):
 ## Penyesuaian dari referensi (disengaja)
 - Rubi dan sprite memakai skala bulat (140→144, dst.).
 - Hero < 761px: tinggi mengikuti isi (min 800px), Rubi 112px, tanpa parallax scroll/kursor
-  (fade teks tetap), balon "Halo!" disembunyikan.
+  (fade teks tetap), balon Rubi di atas Rubi (bukan di samping).
 - Hero < 1280px: matahari versi kecil di pojok kanan atas supaya tidak menimpa judul.
 - Tanah hero dilebihkan 24px ke bawah supaya parallax kursor tidak membuka celah.
 - Animasi "boom" monster: rotasi -90°→0° dengan `steps(2)` (langkah 45°).
@@ -89,6 +96,11 @@ Urutan section (id anchor tetap seperti referensi):
   (putih di #e8335f hanya 4.14:1). Permata Rubi tetap #e8335f. Warna pilihan CMS punya pasangan
   `surface` + `on` di `PALETTE` (`src/payload/fields.ts`) untuk latar di belakang teks.
 - Level 2: `pinType: 'transform'` (bukan fixed) supaya tidak ada layout shift (CLS) saat pin mulai/selesai.
+- Rubi bisa diklik untuk membuka Lemari Rubi (ganti outfit, tersimpan per browser, dipakai semua Rubi),
+  kecuali di form konsultasi/magang dan tombol WA melayang (ikut outfit, tidak bisa diklik).
+  Tanda bisa diklik: balon Rubi Hero (`RubiChatter`) mengetik bergantian kalimat Hero + `heroLines`
+  Lemari Rubi (tanpa ikon); < 761px balon pindah ke atas Rubi (dulu disembunyikan). Rubi lain:
+  label `hintLabel` saat hover/fokus. Reduced-motion: balon diam di kalimat pertama.
 
 ## Stack
 - **Next.js (App Router) + TypeScript strict** (`src/app`).

@@ -7,6 +7,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+/** Instance Lenis yang aktif (null pada reduced-motion / sebelum mount), mis. untuk stop() saat dialog terbuka. */
+export const lenisRef: { current: Lenis | null } = { current: null }
+
 /**
  * Satu-satunya instance Lenis, disinkronkan dengan ticker GSAP dan ScrollTrigger.
  * Dengan prefers-reduced-motion: tanpa Lenis, scroll native.
@@ -20,6 +23,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
     if (!reduce) {
       lenis = new Lenis({ autoRaf: false })
+      lenisRef.current = lenis
       lenis.on('scroll', ScrollTrigger.update)
       const l = lenis
       tick = (time) => l.raf(time * 1000)
@@ -56,6 +60,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       document.removeEventListener('click', onClick)
       if (tick) gsap.ticker.remove(tick)
       lenis?.destroy()
+      if (lenisRef.current === lenis) lenisRef.current = null
     }
   }, [])
 

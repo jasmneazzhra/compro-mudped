@@ -3,8 +3,10 @@ import type { ReactNode } from 'react'
 import { Inter, Press_Start_2P } from 'next/font/google'
 import { SmoothScroll } from '@/components/motion/SmoothScroll'
 import { FloatingWa } from '@/components/layout/FloatingWa'
-import { getFloatingWa, getSiteSettings } from '@/lib/content'
+import { getFloatingWa, getRubiWardrobe, getSiteSettings } from '@/lib/content'
 import { siteUrl } from '@/lib/site-url'
+import { bootScript, layerCss } from '@/components/pixel/rubi-outfit'
+import { RubiWardrobeProvider } from '@/components/rubi/RubiWardrobeProvider'
 import './globals.css'
 
 const pressStart = Press_Start_2P({
@@ -50,12 +52,21 @@ export const viewport: Viewport = {
 }
 
 export default async function FrontendLayout({ children }: { children: ReactNode }) {
-  const floatingWa = await getFloatingWa()
+  const [floatingWa, wardrobe] = await Promise.all([getFloatingWa(), getRubiWardrobe()])
   return (
-    <html lang="id" className={`${pressStart.variable} ${inter.variable}`}>
+    // suppressHydrationWarning: skrip boot memasang outfit Rubi (style + data-rubi-*) di <html> sebelum hydration.
+    <html lang="id" className={`${pressStart.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Lapisan perlengkapan Rubi: yang tampil ditentukan atribut data-rubi-* di <html>. */}
+        <style>{layerCss()}</style>
+        {/* Outfit Rubi tersimpan dipasang sebelum halaman tampil (tanpa kedipan Rubi default). */}
+        <script dangerouslySetInnerHTML={{ __html: bootScript(wardrobe.enabled) }} />
+      </head>
       <body>
-        <SmoothScroll>{children}</SmoothScroll>
-        <FloatingWa {...floatingWa} />
+        <RubiWardrobeProvider content={wardrobe}>
+          <SmoothScroll>{children}</SmoothScroll>
+          <FloatingWa {...floatingWa} />
+        </RubiWardrobeProvider>
       </body>
     </html>
   )

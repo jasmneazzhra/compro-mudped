@@ -21,6 +21,7 @@ import { Articles } from './payload/collections/Articles'
 import { SiteSettings } from './payload/globals/SiteSettings'
 import { Home } from './payload/globals/Home'
 import { Blog } from './payload/globals/Blog'
+import { RubiWardrobe } from './payload/globals/RubiWardrobe'
 import { cloudinaryAdapter, cloudinaryPrivateAdapter } from './payload/storage/cloudinary'
 
 const filename = fileURLToPath(import.meta.url)
@@ -38,7 +39,7 @@ export default buildConfig({
   },
   i18n: { supportedLanguages: { id, en }, fallbackLanguage: 'id' },
   collections: [Articles, Packages, Partners, TeamMembers, InternBatches, Consultations, InternApplicants, InternCvs, Media, Users],
-  globals: [Home, Blog, SiteSettings],
+  globals: [Home, Blog, SiteSettings, RubiWardrobe],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

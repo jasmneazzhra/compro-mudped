@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { PixelSprite } from '@/components/pixel/PixelSprite'
-import { Rubi } from '@/components/pixel/Rubi'
+import { RubiTrigger } from '@/components/rubi/RubiTrigger'
 import { MOON } from '@/components/pixel/sprites/game'
 import { useScrollFx } from '@/components/motion/useScrollFx'
 import { SectionTitle, Tag } from '@/components/ui/pixel-ui'
@@ -121,7 +121,7 @@ export function About({ content }: { content: AboutContent }) {
           className="flex flex-wrap items-start gap-5 border-4 border-white bg-dialog p-6 shadow-[0_0_0_4px_var(--color-lv5-outline),8px_8px_0_4px_var(--color-lv5-outline)]"
         >
           <div className="flex-none bg-lv6-portrait p-2">
-            <Rubi size={80} />
+            <RubiTrigger size={80} />
           </div>
           <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">
             <p className="m-0 font-pixel text-xs text-gold">

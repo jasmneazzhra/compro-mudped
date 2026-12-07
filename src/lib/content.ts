@@ -16,6 +16,8 @@ import type { Member, TeamContent } from '@/components/sections/Team'
 import type { AboutContent } from '@/components/sections/About'
 import type { FaqContent } from '@/components/sections/Faq'
 import type { FinalContent } from '@/components/sections/Final'
+import type { RubiWardrobeContent } from '@/components/rubi/types'
+import { OPTIONS, PARTS, type EnabledOptions } from '@/components/pixel/rubi-outfit'
 
 /**
  * Satu-satunya pintu konten halaman: membaca Payload (Local API, di server)
@@ -118,6 +120,36 @@ const projectTypesFrom = (packages: { name: string }[], otherLabel: string) => [
 export const getFloatingWa = cache(async (): Promise<FloatingWaProps> => {
   const s = await getSiteSettings()
   return { href: waLink(s, s.floatMessage || s.waMessage), label: s.floatLabel || undefined }
+})
+
+/** Jendela "Lemari Rubi" (layout, semua halaman). Pilihan nonaktif dibuang; default selalu ada. */
+export const getRubiWardrobe = cache(async (): Promise<RubiWardrobeContent> => {
+  const payload = await getPayloadClient()
+  const doc = await payload.findGlobal({ slug: 'rubi-wardrobe', depth: 0 })
+  const lines = (l: { text?: string | null }[] | null | undefined) => (l ?? []).map((x) => x.text?.trim() ?? '').filter(Boolean)
+  const enabled: Record<string, string[]> = {}
+  const parts = {} as Record<string, { label: string; lines: string[]; options: { key: string; label: string }[] }>
+  for (const part of PARTS) {
+    const p = doc.parts?.[part]
+    const opts = (p?.options ?? {}) as Record<string, { label?: string | null; enabled?: boolean | null } | undefined>
+    const keys = (OPTIONS[part] as readonly string[]).filter((k, i) => i === 0 || opts[k]?.enabled !== false)
+    enabled[part] = keys
+    parts[part] = { label: p?.label ?? '', lines: lines(p?.lines), options: keys.map((key) => ({ key, label: opts[key]?.label || key })) }
+  }
+  return {
+    title: doc.title,
+    triggerLabel: doc.triggerLabel,
+    hintLabel: doc.hintLabel,
+    heroLines: lines(doc.heroLines),
+    closeLabel: doc.closeLabel,
+    randomLabel: doc.randomLabel,
+    resetLabel: doc.resetLabel,
+    greeting: lines(doc.greeting),
+    randomLines: lines(doc.randomLines),
+    resetLines: lines(doc.resetLines),
+    parts: parts as RubiWardrobeContent['parts'],
+    enabled: enabled as EnabledOptions,
+  }
 })
 
 /** Teks untuk gambar pratinjau (OG) dan data terstruktur. */

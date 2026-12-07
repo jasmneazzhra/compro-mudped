@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { PixelSprite } from './PixelSprite'
-import { RUBI } from './sprites/rubi'
+import { rubiSprite, rubiSpriteGlobal } from './sprites/rubi'
+import type { RubiOutfit } from './rubi-outfit'
 
 type Props = {
   /**
@@ -12,9 +13,17 @@ type Props = {
   label?: string
   className?: string
   style?: CSSProperties
+  /**
+   * Outfit eksplisit (pratinjau customizer). Tanpa ini Rubi mengikuti outfit pengunjung
+   * lewat variabel CSS + atribut `data-rubi-*` di <html>.
+   */
+  outfit?: RubiOutfit
 }
 
-export function Rubi({ size = 144, label, className, style }: Props) {
-  const scale = Math.max(1, Math.round(size / RUBI.w))
-  return <PixelSprite sprite={RUBI} scale={scale} label={label} className={className} style={style} />
+const GLOBAL = rubiSpriteGlobal()
+
+export function Rubi({ size = 144, label, className, style, outfit }: Props) {
+  const sprite = outfit ? rubiSprite(outfit) : GLOBAL
+  const scale = Math.max(1, Math.round(size / sprite.w))
+  return <PixelSprite sprite={sprite} scale={scale} label={label} className={className} style={style} />
 }

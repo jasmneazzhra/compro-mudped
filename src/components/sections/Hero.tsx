@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { PixelSprite } from '@/components/pixel/PixelSprite'
-import { Rubi } from '@/components/pixel/Rubi'
+import { RubiTrigger } from '@/components/rubi/RubiTrigger'
+import { RubiChatter } from '@/components/rubi/RubiChatter'
 import { CLOUD, HILLS, MOUNTAINS, SUN, terrainBackground } from '@/components/pixel/sprites/scenery'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -182,15 +183,15 @@ export function Hero({ content }: { content: HeroContent }) {
       </div>
 
       {/* Rubi + balon */}
-      <div data-mouse="36" className="absolute bottom-[106px] left-[8%] z-[3] flex items-end gap-3">
+      {/* Mobile: balon di atas Rubi (di samping tidak cukup ruang) */}
+      <div data-mouse="36" className="absolute bottom-[106px] left-[8%] z-[3] flex items-end gap-3 max-md:flex-col-reverse max-md:items-start max-md:gap-4">
         <div className="animate-bob">
-          <Rubi size={144} label="Rubi, maskot Mudapedia" className="max-md:hidden" />
+          <RubiTrigger size={144} hint="none" className="max-md:hidden" />
           {/* Mobile: lebih kecil supaya tidak bertumpuk dengan tombol */}
-          <Rubi size={112} label="Rubi, maskot Mudapedia" className="md:hidden" />
+          <RubiTrigger size={112} hint="none" className="md:hidden" />
         </div>
-        <p className="m-0 mb-[120px] border-4 border-ink bg-white px-3 py-2.5 font-pixel text-[10px] leading-relaxed text-ink max-md:hidden">
-          {content.bubble}
-        </p>
+        {/* Balon bergantian: kalimat Hero lalu ajakan klik dari Lemari Rubi (tanda Rubi bisa diklik). */}
+        <RubiChatter first={content.bubble} className="md:mb-[120px]" />
       </div>
 
       {/* Papan SCROLL */}

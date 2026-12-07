@@ -35,8 +35,8 @@ for (const w of widths) {
   await audit('awal')
 
   for (const b of await page.locator('#level-1 button[aria-pressed]').all()) await b.click()
-  await page.locator('#level-6 button').last().click()
-  await page.locator('#level-5 button').first().click()
+  await page.locator('#level-6 button:not([aria-haspopup])').last().click()
+  await page.locator('#level-5 button:not([aria-haspopup])').first().click()
   const menu = page.locator('header button[aria-expanded]')
   if (await menu.isVisible()) await menu.click()
   await page.waitForTimeout(600)

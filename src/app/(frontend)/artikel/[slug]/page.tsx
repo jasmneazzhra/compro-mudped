@@ -6,7 +6,7 @@ import { Header } from '@/components/layout/Header'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { ArticleBody } from '@/components/blog/ArticleBody'
 import { QuestCard } from '@/components/blog/QuestCard'
-import { Rubi } from '@/components/pixel/Rubi'
+import { RubiTrigger } from '@/components/rubi/RubiTrigger'
 import { PixelButton, Tag } from '@/components/ui/pixel-ui'
 import { categoryInfo, getArticleBySlug, getArticleCards, relatedCards } from '@/lib/articles'
 import { getChrome, mediaUrl, toJakartaDate, waLink } from '@/lib/content'
@@ -134,8 +134,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
 
           {/* id "mulai": tombol WhatsApp melayang menyembunyikan diri saat CTA ini terlihat. */}
           <section id="mulai" aria-labelledby="artikel-cta-title" className="mx-auto mt-6 flex w-full max-w-[65ch] flex-col items-center gap-4 border-4 border-ink bg-final-card p-6 text-center text-white shadow-px-md shadow-ink md:flex-row md:text-left">
-            <div aria-hidden="true" className="flex-none animate-bob">
-              <Rubi size={80} />
+            <div className="flex-none animate-bob">
+              <RubiTrigger size={80} />
             </div>
             <div className="flex flex-col items-center gap-3 md:items-start">
               <span className="font-pixel text-[10px] text-exp">{blog.ctaTag}</span>

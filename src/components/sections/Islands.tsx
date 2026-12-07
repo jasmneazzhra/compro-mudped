@@ -3,7 +3,7 @@
 import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { PixelSprite } from '@/components/pixel/PixelSprite'
-import { Rubi } from '@/components/pixel/Rubi'
+import { RubiTrigger } from '@/components/rubi/RubiTrigger'
 import { BIRD, island } from '@/components/pixel/sprites/game'
 import { useScrollFx } from '@/components/motion/useScrollFx'
 import { Lead, SectionTitle, Tag } from '@/components/ui/pixel-ui'
@@ -134,7 +134,7 @@ export function Islands({ content }: { content: IslandsContent }) {
         {/* Rubi di rakit */}
         <div className="absolute bottom-[60px] left-[4%] z-[3] hidden flex-col items-center pin:flex">
           <div className="animate-bob">
-            <Rubi size={112} />
+            <RubiTrigger size={112} />
           </div>
           <div className="h-[18px] w-[150px] border-4 border-wood-dark bg-raft" />
         </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { PixelSprite } from '@/components/pixel/PixelSprite'
-import { Rubi } from '@/components/pixel/Rubi'
+import { RubiTrigger } from '@/components/rubi/RubiTrigger'
 import { COIN_REWARD, monster } from '@/components/pixel/sprites/game'
 import { useScrollFx } from '@/components/motion/useScrollFx'
 import { Bubble, Lead, PixelButton, SectionTitle, Tag } from '@/components/ui/pixel-ui'
@@ -88,7 +88,7 @@ export function Monsters({ content }: { content: MonstersContent }) {
           <div className="flex flex-none flex-col items-center gap-3">
             <Bubble className="border-lv1-outline">{content.bubble}</Bubble>
             <div className="animate-bob">
-              <Rubi size={112} />
+              <RubiTrigger size={112} />
             </div>
           </div>
 

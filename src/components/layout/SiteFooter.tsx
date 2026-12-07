@@ -1,4 +1,4 @@
-import { Rubi } from '@/components/pixel/Rubi'
+import { RubiTrigger } from '@/components/rubi/RubiTrigger'
 
 export type SiteFooterProps = {
   nav: { label: string; href: string }[]
@@ -9,8 +9,8 @@ export type SiteFooterProps = {
 export function SiteFooter({ nav, copyright }: SiteFooterProps) {
   return (
     <div className="relative mt-auto flex flex-col items-center bg-final-bg pt-10">
-      <div aria-hidden="true" className="animate-bob">
-        <Rubi size={80} />
+      <div className="animate-bob">
+        <RubiTrigger size={80} />
       </div>
       <div aria-hidden="true" className="h-3.5 w-full border-t-[6px] border-final-grass-edge bg-final-grass" />
       <footer className="box-border flex w-full flex-col items-center gap-3.5 bg-[repeating-conic-gradient(var(--color-final-dirt)_0_25%,var(--color-final-dirt-dark)_0_50%)] bg-[length:32px_32px] px-6 py-7">

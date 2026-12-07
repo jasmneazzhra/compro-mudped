@@ -107,11 +107,13 @@ export interface Config {
     home: Home;
     blog: Blog;
     'site-settings': SiteSetting;
+    'rubi-wardrobe': RubiWardrobe;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
     blog: BlogSelect<false> | BlogSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'rubi-wardrobe': RubiWardrobeSelect<false> | RubiWardrobeSelect<true>;
   };
   locale: null;
   widgets: {
@@ -1122,6 +1124,264 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * Jendela ganti outfit yang terbuka saat pengunjung mengklik Rubi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rubi-wardrobe".
+ */
+export interface RubiWardrobe {
+  id: number;
+  title: string;
+  triggerLabel: string;
+  /**
+   * Tampil di atas Rubi (selain Hero) saat disorot mouse atau difokus keyboard. Pendek saja, mis. GANTI GAYA!
+   */
+  hintLabel: string;
+  /**
+   * Diketik bergantian setiap ±3,5 detik setelah kalimat balon Hero (Beranda → Hero → Balon Rubi). Ajak pengunjung mengklik Rubi.
+   */
+  heroLines?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  randomLabel: string;
+  resetLabel: string;
+  closeLabel: string;
+  /**
+   * Dipilih acak.
+   */
+  greeting?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Dipilih acak.
+   */
+  randomLines?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Dipilih acak.
+   */
+  resetLines?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  parts: {
+    gem: {
+      label: string;
+      /**
+       * Dipilih acak setiap kali pengunjung mengganti pilihan di bagian ini.
+       */
+      lines?:
+        | {
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+      options: {
+        ruby: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        sapphire: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        emerald: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        amethyst: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        topaz: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        diamond: {
+          label: string;
+          enabled?: boolean | null;
+        };
+      };
+    };
+    mask: {
+      label: string;
+      /**
+       * Dipilih acak setiap kali pengunjung mengganti pilihan di bagian ini.
+       */
+      lines?:
+        | {
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+      options: {
+        blue: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        black: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        gold: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        green: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        purple: {
+          label: string;
+          enabled?: boolean | null;
+        };
+      };
+    };
+    cape: {
+      label: string;
+      /**
+       * Dipilih acak setiap kali pengunjung mengganti pilihan di bagian ini.
+       */
+      lines?:
+        | {
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+      options: {
+        blue: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        crimson: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        green: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        purple: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        black: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        white: {
+          label: string;
+          enabled?: boolean | null;
+        };
+      };
+    };
+    weapon: {
+      label: string;
+      /**
+       * Dipilih acak setiap kali pengunjung mengganti pilihan di bagian ini.
+       */
+      lines?:
+        | {
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+      options: {
+        sword: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        staff: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        hammer: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        shield: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        none: {
+          label: string;
+          enabled?: boolean | null;
+        };
+      };
+    };
+    head: {
+      label: string;
+      /**
+       * Dipilih acak setiap kali pengunjung mengganti pilihan di bagian ini.
+       */
+      lines?:
+        | {
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+      options: {
+        plain: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        crown: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        wizard: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        headband: {
+          label: string;
+          enabled?: boolean | null;
+        };
+      };
+    };
+    face: {
+      label: string;
+      /**
+       * Dipilih acak setiap kali pengunjung mengganti pilihan di bagian ini.
+       */
+      lines?:
+        | {
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+      options: {
+        plain: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        glasses: {
+          label: string;
+          enabled?: boolean | null;
+        };
+        scarf: {
+          label: string;
+          enabled?: boolean | null;
+        };
+      };
+    };
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
@@ -1402,6 +1662,313 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   copyright?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rubi-wardrobe_select".
+ */
+export interface RubiWardrobeSelect<T extends boolean = true> {
+  title?: T;
+  triggerLabel?: T;
+  hintLabel?: T;
+  heroLines?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  randomLabel?: T;
+  resetLabel?: T;
+  closeLabel?: T;
+  greeting?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  randomLines?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  resetLines?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  parts?:
+    | T
+    | {
+        gem?:
+          | T
+          | {
+              label?: T;
+              lines?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              options?:
+                | T
+                | {
+                    ruby?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    sapphire?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    emerald?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    amethyst?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    topaz?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    diamond?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                  };
+            };
+        mask?:
+          | T
+          | {
+              label?: T;
+              lines?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              options?:
+                | T
+                | {
+                    blue?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    black?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    gold?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    green?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    purple?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                  };
+            };
+        cape?:
+          | T
+          | {
+              label?: T;
+              lines?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              options?:
+                | T
+                | {
+                    blue?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    crimson?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    green?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    purple?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    black?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    white?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                  };
+            };
+        weapon?:
+          | T
+          | {
+              label?: T;
+              lines?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              options?:
+                | T
+                | {
+                    sword?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    staff?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    hammer?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    shield?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    none?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                  };
+            };
+        head?:
+          | T
+          | {
+              label?: T;
+              lines?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              options?:
+                | T
+                | {
+                    plain?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    crown?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    wizard?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    headband?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                  };
+            };
+        face?:
+          | T
+          | {
+              label?: T;
+              lines?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              options?:
+                | T
+                | {
+                    plain?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    glasses?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                    scarf?:
+                      | T
+                      | {
+                          label?: T;
+                          enabled?: T;
+                        };
+                  };
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
